@@ -6,47 +6,47 @@
     <title>NARROW | Web Design & Digital Marketing</title>
     <meta name="google-site-verification" content="zfuPd4rwpYeAATOHmHRpr0390wZda3Z4MYkMJyXLUAY" />
     <link rel="canonical" href="https://narrowofficial.com/" />
-        <link rel="icon" type="image/png" sizes="192x192" href="/1798073893671.png">
-<link rel="shortcut icon" href="/1798073893671.png">
-<link rel="apple-touch-icon" href="/1798073893671.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/1798073893671.png">
+    <link rel="shortcut icon" href="/1798073893671.png">
+    <link rel="apple-touch-icon" href="/1798073893671.png">
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
+    <script type="application/ld+json">
     {
-      "@type": "Organization",
-      "@id": "https://narrowofficial.com/#organization",
-      "name": "NARROW",
-      "url": "https://narrowofficial.com/",
-      "logo": "https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png",
-      "email": "narrowgroupofficial@gmail.com",
-      "sameAs": [
-        "https://www.instagram.com/_._narrow_._?knvt=MTBmaWlzMTF3MmJ0Mw==",
-        "https://youtube.com/@terexstudios?si=sm3D_7aVXAcJtmwD",
-        "https://www.linkedin.com/in/instanav-the-social-media-b99a42366?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://narrowofficial.com/#organization",
+          "name": "NARROW",
+          "url": "https://narrowofficial.com/",
+          "logo": "https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png",
+          "email": "narrowgroupofficial@gmail.com",
+          "sameAs": [
+            "https://www.instagram.com/_._narrow_._?knvt=YWx3MDFzeGN0cmZh",
+            "https://youtube.com/@narrowofficialsaharsa?si=rZHvPEaOosam5jNM",
+            "https://www.linkedin.com/in/narrow-technology-b99a42366?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://narrowofficial.com/#website",
+          "url": "https://narrowofficial.com/",
+          "name": "NARROW",
+          "publisher": { "@id": "https://narrowofficial.com/#organization" }
+        }
       ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://narrowofficial.com/#website",
-      "url": "https://narrowofficial.com/",
-      "name": "NARROW",
-      "publisher": { "@id": "https://narrowofficial.com/#organization" }
     }
-  ]
-}
-</script>
+    </script>
 
     <!-- Google Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         :root {
             --bg-main: #000000;
-            --bg-card: rgba(0, 0, 0, 0.68);
-            --bg-card-hover: rgba(20, 20, 20, 0.9);
+            --bg-card: rgba(0, 0, 0, 0.72);
+            --bg-card-hover: rgba(18, 18, 18, 0.92);
             --accent-gold: #fbbf24;
             --accent-blue: #38bdf8;
             --text-main: #f8fafc;
@@ -68,6 +68,47 @@
             overflow-x: hidden;
             line-height: 1.5;
             position: relative;
+        }
+
+        /* Rotating Border-Only Gold Shine */
+        @property --shine-angle {
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false;
+        }
+        @keyframes shineSpin {
+            to { --shine-angle: 360deg; }
+        }
+
+        .shine-box {
+            position: relative;
+            z-index: 0;
+        }
+        .shine-box::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.5px;
+            background: conic-gradient(
+                from var(--shine-angle),
+                rgba(255, 255, 255, 0.14) 0deg,
+                rgba(255, 255, 255, 0.14) 265deg,
+                #fbbf24 305deg,
+                #fef08a 330deg,
+                #fbbf24 350deg,
+                rgba(255, 255, 255, 0.14) 360deg
+            );
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            animation: shineSpin 4.5s linear infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .shine-box:hover::before {
+            animation-duration: 2.2s;
         }
 
         /* --- TOP BLACK NEWS HEADLINE --- */
@@ -352,12 +393,41 @@
             margin-bottom: 30px;
         }
 
+        .section-title-row {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 8px;
+        }
+
         .section-title {
             font-size: clamp(22px, 4vw, 32px);
             font-weight: 700;
-            margin-bottom: 8px;
             font-family: 'Space Grotesk', sans-serif;
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+        }
+
+        .see-more-link {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            background: transparent;
+            border: none;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .see-more-link:hover {
+            color: #fef08a;
+            transform: translateX(3px);
         }
 
         .section-subtitle {
@@ -390,17 +460,15 @@
             width: 290px;
             flex-shrink: 0;
             background: var(--bg-card);
-            border: 1px solid var(--glass-border);
             border-radius: 16px;
             padding: 22px;
             backdrop-filter: blur(12px);
             cursor: pointer;
-            transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+            transition: background 0.25s ease, transform 0.25s ease;
             user-select: none;
         }
 
         .service-card-interactive:hover {
-            border-color: var(--accent-gold);
             background: var(--bg-card-hover);
             transform: translateY(-4px);
         }
@@ -527,13 +595,18 @@
             flex-shrink: 0;
             scroll-snap-align: start;
             background: var(--bg-card);
-            border: 1px solid var(--glass-border);
             border-radius: 16px;
             padding: 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             backdrop-filter: blur(12px);
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .client-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
         }
 
         .client-header {
@@ -558,8 +631,6 @@
             font-weight: 600;
             color: #e2e8f0;
             white-space: nowrap;
-            background: transparent;
-            padding: 0;
         }
 
         .mini-clock {
@@ -626,6 +697,288 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
+        }
+
+        /* --- INDUSTRIES & CITIES --- */
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 12px;
+        }
+
+        .industry-box {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 16px 10px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+        }
+
+        .industry-box i {
+            font-size: 20px;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .industry-box span {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* --- FULL-WIDTH 5 CLICKABLE FAQs --- */
+        .faq-fullwidth-wrap {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            padding: 0 12px;
+        }
+
+        .faq-list {
+            display: grid;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .faq-item {
+            display: block;
+            width: 100%;
+            text-decoration: none;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            backdrop-filter: blur(12px);
+            transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(255, 255, 255, 0.45);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .faq-item h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+            margin-bottom: 5px;
+        }
+
+        .faq-item p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.35;
+        }
+
+        /* --- NARROW FOOTER --- */
+        .narrow-footer {
+            background: rgba(0, 0, 0, 0.94);
+            border-top: 1px solid var(--glass-border);
+            padding: 40px 20px 26px;
+            color: #ffffff;
+        }
+
+        .nf-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .nf-top-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 28px;
+            align-items: start;
+            margin-bottom: 24px;
+        }
+
+        .nf-brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .nf-logo-wrap {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #0a0a0a;
+            border: 1px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .nf-logo-wrap img {
+            width: 82%;
+            height: 82%;
+            object-fit: contain;
+        }
+
+        .nf-brand-text h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            letter-spacing: 3px;
+            font-weight: 800;
+        }
+
+        .nf-brand-text span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .nf-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin-bottom: 18px;
+        }
+
+        .nf-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nf-socials a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 15px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .nf-socials a:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        .nf-pages-col {
+            justify-self: end;
+            min-width: 160px;
+        }
+
+        .nf-pages-list {
+            list-style: none;
+            display: grid;
+            gap: 7px;
+        }
+
+        .nf-pages-list a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13.5px;
+        }
+
+        .nf-pages-list a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nf-cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+
+        .nf-heading {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .nf-service-list {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+        }
+
+        .nf-service-list li button {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 13.5px;
+            cursor: pointer;
+            padding: 0;
+            text-align: left;
+        }
+
+        .nf-service-list li button:hover {
+            color: var(--accent-gold);
+        }
+
+        .nf-contact-list {
+            display: grid;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .nf-contact-list a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .nf-contact-list i {
+            color: var(--accent-gold);
+            width: 18px;
+            margin-right: 6px;
+        }
+
+        .nf-bottom {
+            border-top: 1px solid var(--glass-border);
+            padding-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .admin-login-btn {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .admin-login-btn:hover {
+            border-color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
         }
 
         /* --- FULL-SCREEN OVERLAY PAGES --- */
@@ -855,7 +1208,6 @@
             border: none;
         }
 
-        /* --- FULL-WIDTH HORIZONTAL VIEW CLIENTS RECTANGLE --- */
         .sd-clients-marquee {
             width: 100vw;
             position: relative;
@@ -926,7 +1278,6 @@
             color: #ffffff;
         }
 
-        /* GREEN REQUEST DEMO BUTTON */
         .sd-request-demo-btn {
             background: #25D366;
             color: #000000;
@@ -951,261 +1302,6 @@
             font-size: 13px;
             color: var(--text-muted);
             max-width: 650px;
-        }
-
-        /* --- INDUSTRIES --- */
-        .industries-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-            gap: 12px;
-        }
-
-        .industry-box {
-            background: var(--bg-card);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            padding: 16px 10px;
-            text-align: center;
-            backdrop-filter: blur(12px);
-        }
-
-        .industry-box i {
-            font-size: 20px;
-            color: var(--accent-gold);
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .industry-box span {
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        /* --- FULL-WIDTH 5 CLICKABLE FAQs --- */
-        .faq-fullwidth-wrap {
-            width: 100vw;
-            position: relative;
-            left: 50%;
-            right: 50%;
-            margin-left: -50vw;
-            margin-right: -50vw;
-            padding: 0 12px;
-        }
-
-        .faq-list {
-            display: grid;
-            gap: 12px;
-            width: 100%;
-        }
-
-        .faq-item {
-            display: block;
-            width: 100%;
-            text-decoration: none;
-            background: var(--bg-card);
-            border: 1px solid var(--glass-border);
-            border-radius: 14px;
-            padding: 18px 20px;
-            backdrop-filter: blur(12px);
-            transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
-        }
-
-        .faq-item:hover {
-            border-color: rgba(255, 255, 255, 0.45);
-            background: var(--bg-card-hover);
-            transform: translateY(-2px);
-        }
-
-        .faq-item h4 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: 0.3px;
-            margin-bottom: 5px;
-        }
-
-        .faq-item p {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 16px;
-            font-weight: 600;
-            color: rgba(255, 255, 255, 0.9);
-            line-height: 1.35;
-        }
-
-        /* --- NARROW FOOTER --- */
-        .narrow-footer {
-            background: rgba(0, 0, 0, 0.94);
-            border-top: 1px solid var(--glass-border);
-            padding: 40px 20px 26px;
-            color: #ffffff;
-        }
-
-        .nf-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .nf-brand-row {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-
-        .nf-logo-wrap {
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            background: #0a0a0a;
-            border: 1px solid var(--accent-gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-
-        .nf-logo-wrap img {
-            width: 82%;
-            height: 82%;
-            object-fit: contain;
-        }
-
-        .nf-brand-text h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 20px;
-            letter-spacing: 3px;
-            font-weight: 800;
-        }
-
-        .nf-brand-text span {
-            font-size: 11px;
-            letter-spacing: 2px;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            font-weight: 700;
-        }
-
-        .nf-desc {
-            font-size: 13px;
-            color: var(--text-muted);
-            max-width: 520px;
-            margin-bottom: 18px;
-        }
-
-        .nf-socials {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 28px;
-        }
-
-        .nf-socials a {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            border: 1px solid var(--glass-border);
-            background: rgba(255, 255, 255, 0.05);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 15px;
-            transition: border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .nf-socials a:hover {
-            border-color: var(--accent-gold);
-            transform: translateY(-2px);
-        }
-
-        .nf-cols {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 28px;
-            margin-bottom: 28px;
-        }
-
-        .nf-heading {
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        .nf-service-list {
-            list-style: none;
-            display: grid;
-            gap: 8px;
-        }
-
-        .nf-service-list li button {
-            background: transparent;
-            border: none;
-            color: #ffffff;
-            font-size: 13.5px;
-            cursor: pointer;
-            padding: 0;
-            text-align: left;
-        }
-
-        .nf-service-list li button:hover {
-            color: var(--accent-gold);
-        }
-
-        .nf-contact-list {
-            display: grid;
-            gap: 10px;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .nf-contact-list a {
-            color: #ffffff;
-            text-decoration: none;
-        }
-
-        .nf-contact-list i {
-            color: var(--accent-gold);
-            width: 18px;
-            margin-right: 6px;
-        }
-
-        .nf-bottom {
-            border-top: 1px solid var(--glass-border);
-            padding-top: 18px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        /* SMALL SIMPLE WHITE ADMIN LOGIN BUTTON WITH KEY ICON */
-        .admin-login-btn {
-            background: transparent;
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            padding: 5px 11px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: border-color 0.2s ease, background 0.2s ease;
-        }
-
-        .admin-login-btn:hover {
-            border-color: #ffffff;
-            background: rgba(255, 255, 255, 0.08);
         }
 
         /* --- ADMIN LOGIN & LEADS DASHBOARD FULL PAGE --- */
@@ -1587,6 +1683,12 @@
             .client-card {
                 width: 265px;
             }
+            .nf-top-grid {
+                grid-template-columns: 1fr;
+            }
+            .nf-pages-col {
+                justify-self: start;
+            }
         }
     </style>
 </head>
@@ -1629,7 +1731,7 @@
     </div>
 
     <!-- Floating Direct WhatsApp Button -->
-    <a href="https://wa.me/918252820115" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+    <a href="https://wa.me/918252820115" class="whatsapp-float" target="_blank" rel="noopener" title="Chat on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
@@ -1641,15 +1743,15 @@
                 <a href="services.html">Services</a>
                 <a href="clients.html">Clients</a>
                 <a href="contact.html">Contact</a>
-                <a href="https://wa.me/918252820115" target="_blank">Book Now</a>
+                <a href="https://wa.me/918252820115" target="_blank" rel="noopener">Book Now</a>
             </nav>
 
-            <a href="https://wa.me/918252820115" target="_blank" class="top-right-book-now">Book Now</a>
+            <a href="https://wa.me/918252820115" target="_blank" rel="noopener" class="top-right-book-now">Book Now</a>
         </div>
 
         <section class="hero">
-            <a href="https://ibb.co/SwL6qhvV" target="_blank" class="hero-logo-link">
-                <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW Logo" class="hero-logo-img" border="0">
+            <a href="https://ibb.co/SwL6qhvV" target="_blank" rel="noopener" class="hero-logo-link">
+                <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW Logo" class="hero-logo-img">
             </a>
         </section>
     </div>
@@ -1657,13 +1759,13 @@
     <!-- Social Icons + Headline -->
     <div class="social-headline-band">
         <div class="social-pills-row">
-            <a href="https://www.instagram.com/_._narrow_._?knvt=MTBmaWlzMTF3MmJ0Mw==" target="_blank" class="social-pill insta">
+            <a href="https://www.instagram.com/_._narrow_._?knvt=YWx3MDFzeGN0cmZh" target="_blank" rel="noopener" class="social-pill insta">
                 <i class="fa-brands fa-instagram"></i> Instagram
             </a>
-            <a href="https://youtube.com/@terexstudios?si=sm3D_7aVXAcJtmwD" target="_blank" class="social-pill youtube">
+            <a href="https://youtube.com/@narrowofficialsaharsa?si=rZHvPEaOosam5jNM" target="_blank" rel="noopener" class="social-pill youtube">
                 <i class="fa-brands fa-youtube"></i> YouTube
             </a>
-            <a href="https://www.linkedin.com/in/instanav-the-social-media-b99a42366?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-pill linkedin">
+            <a href="https://www.linkedin.com/in/narrow-technology-b99a42366?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="social-pill linkedin">
                 <i class="fa-brands fa-linkedin-in"></i> LinkedIn
             </a>
         </div>
@@ -1681,49 +1783,59 @@
     <!-- 1. Specialized Services -->
     <section id="services">
         <div class="section-header">
-            <h2 class="section-title">Our Specialized Services</h2>
+            <div class="section-title-row">
+                <h2 class="section-title">Our Specialized Services</h2>
+                <a href="services.html" class="see-more-link">See more &rarr;</a>
+            </div>
             <p class="section-subtitle">Auto-slides &amp; swipe left/right. Tap any service to open full details</p>
         </div>
 
         <div class="services-scroller" id="services-scroller">
-            <div class="service-card-interactive" data-service="smm">
+            <div class="service-card-interactive shine-box" data-service="smm">
                 <div class="service-card-icon"><i class="fa-solid fa-bullhorn"></i></div>
                 <h3>1. Social Media Marketing</h3>
                 <p>Data-driven brand strategies, content management, and targeted lead ads on Meta platforms.</p>
                 <div class="tap-hint">Tap to view details <i class="fa-solid fa-arrow-right"></i></div>
             </div>
 
-            <div class="service-card-interactive" data-service="seo">
+            <div class="service-card-interactive shine-box" data-service="seo">
                 <div class="service-card-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
                 <h3>2. Google SEO</h3>
                 <p>Local Google Business Profile ranking, keyword optimization, and organic search visibility.</p>
                 <div class="tap-hint">Tap to view details <i class="fa-solid fa-arrow-right"></i></div>
             </div>
 
-            <div class="service-card-interactive" data-service="web">
+            <div class="service-card-interactive shine-box" data-service="web">
                 <div class="service-card-icon"><i class="fa-solid fa-laptop-code"></i></div>
                 <h3>3. Website Design</h3>
                 <p>Custom-coded, mobile-first, lightning-fast websites built to convert visitors into leads.</p>
                 <div class="tap-hint">Tap to view details <i class="fa-solid fa-arrow-right"></i></div>
             </div>
 
-            <div class="service-card-interactive" data-service="menu">
+            <div class="service-card-interactive shine-box" data-service="menu">
                 <div class="service-card-icon"><i class="fa-solid fa-utensils"></i></div>
                 <h3>4. Digital Menu</h3>
                 <p>Interactive QR digital menus for cafes and restaurants with instant WhatsApp ordering.</p>
                 <div class="tap-hint">Tap to view details <i class="fa-solid fa-arrow-right"></i></div>
             </div>
 
-            <div class="service-card-interactive" data-service="aiqr">
+            <div class="service-card-interactive shine-box" data-service="software">
+                <div class="service-card-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                <h3>5. Software Designing</h3>
+                <p>App wireframes, dashboards, loyalty flows, and practical MVP concepts tailored for growth.</p>
+                <div class="tap-hint">Tap to view details <i class="fa-solid fa-arrow-right"></i></div>
+            </div>
+
+            <div class="service-card-interactive shine-box" data-service="aiqr">
                 <div class="service-card-icon"><i class="fa-solid fa-qrcode"></i></div>
-                <h3>5. AI Review QR</h3>
+                <h3>6. AI Review QR</h3>
                 <p>Smart QR review portals that help happy customers post keyword-rich Google reviews fast.</p>
                 <div class="tap-hint">Tap to view details <i class="fa-solid fa-arrow-right"></i></div>
             </div>
 
-            <div class="service-card-interactive" data-service="nfc">
+            <div class="service-card-interactive shine-box" data-service="nfc">
                 <div class="service-card-icon"><i class="fa-solid fa-wifi"></i></div>
-                <h3>6. NFC Cards</h3>
+                <h3>7. NFC Cards</h3>
                 <p>Tap-to-connect smart NFC review and business cards for instant contact and Google ratings.</p>
                 <div class="tap-hint">Tap to view details <i class="fa-solid fa-arrow-right"></i></div>
             </div>
@@ -1791,99 +1903,102 @@
         </div>
     </section>
 
-    <!-- 3. Horizontal Swipeable Clients Portfolio -->
+    <!-- 3. Horizontal Swipeable Clients Portfolio (Saharsa Interior House First) -->
     <section id="clients">
         <div class="section-header">
-            <h2 class="section-title">Our Clients &amp; Portfolio</h2>
+            <div class="section-title-row">
+                <h2 class="section-title">Our Clients &amp; Portfolio</h2>
+                <a href="clients.html" class="see-more-link">See more &rarr;</a>
+            </div>
             <p class="section-subtitle">Swipe left or right to explore all our clients</p>
         </div>
 
         <div class="clients-scroller" id="clients-scroller">
-            <div class="client-card">
-                <div>
-                    <div class="client-header">
-                        <span class="client-title">Suman Roy Enterprises</span>
-                    </div>
-                    <p class="client-desc">Business agency &amp; services web application designed for seamless customer interactions.</p>
-                </div>
-                <a href="https://suman-roy-enterprises.netlify.app/" target="_blank" class="client-link">
-                    <i class="fa-solid fa-globe"></i> Visit Live Website &rarr;
-                </a>
-            </div>
-
-            <div class="client-card">
-                <div>
-                    <div class="client-header">
-                        <span class="client-title">Raj Camera Shop</span>
-                    </div>
-                    <p class="client-desc">Modern web platform showcasing camera rental services and photography equipment.</p>
-                </div>
-                <a href="https://raj-camera-shop.netlify.app/" target="_blank" class="client-link">
-                    <i class="fa-solid fa-globe"></i> Visit Live Website &rarr;
-                </a>
-            </div>
-
-            <div class="client-card">
-                <div>
-                    <div class="client-header">
-                        <span class="client-title">Champaran Handi Mutton</span>
-                    </div>
-                    <p class="client-desc">Authentic food outlet website designed for local digital presence and direct ordering.</p>
-                </div>
-                <a href="https://champaran-mutton-stamps.netlify.app" target="_blank" class="client-link">
-                    <i class="fa-solid fa-globe"></i> Visit Live Website &rarr;
-                </a>
-            </div>
-
-            <div class="client-card">
-                <div>
-                    <div class="client-header">
-                        <span class="client-title">Babaomdevdigitalstudio</span>
-                    </div>
-                    <p class="client-desc">Digital photography studio brand handling social identity and client media showcasing.</p>
-                </div>
-                <a href="https://www.instagram.com/_babaomdevdigitalstudio?stkn=MTdsc2F4cXVjb3FicQ==" target="_blank" class="client-link">
-                    <i class="fa-brands fa-instagram"></i> View Profile &rarr;
-                </a>
-            </div>
-
-            <div class="client-card">
-                <div>
-                    <div class="client-header">
-                        <span class="client-title">Manipal Dental Care</span>
-                    </div>
-                    <p class="client-desc">Modern healthcare web application designed for patient appointments &amp; clinic branding.</p>
-                </div>
-                <a href="https://manipal-dental-care.netlify.app/" target="_blank" class="client-link">
-                    <i class="fa-solid fa-globe"></i> Visit Live Website &rarr;
-                </a>
-            </div>
-
-            <div class="client-card">
-                <div>
-                    <div class="client-header">
-                        <span class="client-title">Yaden Colour Lab</span>
-                    </div>
-                    <p class="client-desc">Professional printing and digital image editing service agency web platform.</p>
-                </div>
-                <a href="https://yaadenstudio.netlify.app" target="_blank" class="client-link">
-                    <i class="fa-solid fa-globe"></i> Visit Live Website &rarr;
-                </a>
-            </div>
-
-            <div class="client-card">
+            <div class="client-card shine-box">
                 <div>
                     <div class="client-header">
                         <span class="client-title">Saharsa Interior House</span>
                     </div>
                     <p class="client-desc">Interior design showcase website with price estimator and project gallery.</p>
                 </div>
-                <a href="https://saharasainteriorhouse.com" target="_blank" class="client-link">
+                <a href="https://saharasainteriorhouse.com" target="_blank" rel="noopener" class="client-link">
                     <i class="fa-solid fa-globe"></i> saharasainteriorhouse.com &rarr;
                 </a>
             </div>
 
-            <div class="client-card">
+            <div class="client-card shine-box">
+                <div>
+                    <div class="client-header">
+                        <span class="client-title">Suman Roy Enterprises</span>
+                    </div>
+                    <p class="client-desc">Business agency &amp; services web application designed for seamless customer interactions.</p>
+                </div>
+                <a href="https://suman-roy-enterprises.netlify.app/" target="_blank" rel="noopener" class="client-link">
+                    <i class="fa-solid fa-globe"></i> Visit Live Website &rarr;
+                </a>
+            </div>
+
+            <div class="client-card shine-box">
+                <div>
+                    <div class="client-header">
+                        <span class="client-title">Raj Camera Shop</span>
+                    </div>
+                    <p class="client-desc">Modern web platform showcasing camera rental services and photography equipment.</p>
+                </div>
+                <a href="https://raj-camera-shop.netlify.app/" target="_blank" rel="noopener" class="client-link">
+                    <i class="fa-solid fa-globe"></i> Visit Live Website &rarr;
+                </a>
+            </div>
+
+            <div class="client-card shine-box">
+                <div>
+                    <div class="client-header">
+                        <span class="client-title">Champaran Handi Mutton</span>
+                    </div>
+                    <p class="client-desc">Authentic food outlet website designed for local digital presence and direct ordering.</p>
+                </div>
+                <a href="https://champaran-mutton-stamps.netlify.app" target="_blank" rel="noopener" class="client-link">
+                    <i class="fa-solid fa-globe"></i> Visit Live Website &rarr;
+                </a>
+            </div>
+
+            <div class="client-card shine-box">
+                <div>
+                    <div class="client-header">
+                        <span class="client-title">Babaomdevdigitalstudio</span>
+                    </div>
+                    <p class="client-desc">Digital photography studio brand handling social identity and client media showcasing.</p>
+                </div>
+                <a href="https://www.instagram.com/_babaomdevdigitalstudio?stkn=MTdsc2F4cXVjb3FicQ==" target="_blank" rel="noopener" class="client-link">
+                    <i class="fa-brands fa-instagram"></i> View Profile &rarr;
+                </a>
+            </div>
+
+            <div class="client-card shine-box">
+                <div>
+                    <div class="client-header">
+                        <span class="client-title">Manipal Dental Care</span>
+                    </div>
+                    <p class="client-desc">Modern healthcare web application designed for patient appointments &amp; clinic branding.</p>
+                </div>
+                <a href="https://manipal-dental-care.netlify.app/" target="_blank" rel="noopener" class="client-link">
+                    <i class="fa-solid fa-globe"></i> Visit Live Website &rarr;
+                </a>
+            </div>
+
+            <div class="client-card shine-box">
+                <div>
+                    <div class="client-header">
+                        <span class="client-title">Yaden Colour Lab</span>
+                    </div>
+                    <p class="client-desc">Professional printing and digital image editing service agency web platform.</p>
+                </div>
+                <a href="https://yaadenstudio.netlify.app" target="_blank" rel="noopener" class="client-link">
+                    <i class="fa-solid fa-globe"></i> Visit Live Website &rarr;
+                </a>
+            </div>
+
+            <div class="client-card shine-box">
                 <div>
                     <div class="client-header">
                         <span class="client-title">H.K Interio</span>
@@ -1891,48 +2006,48 @@
                     </div>
                     <p class="client-desc">Modern interior &amp; decor digital storefront currently in active work.</p>
                 </div>
-                <a href="https://hkinterio.shop" target="_blank" class="client-link">
+                <a href="https://hkinterio.shop" target="_blank" rel="noopener" class="client-link">
                     <i class="fa-solid fa-globe"></i> hkinterio.shop &rarr;
                 </a>
             </div>
 
-            <div class="client-card">
+            <div class="client-card shine-box">
                 <div>
                     <div class="client-header">
                         <span class="client-title">Mansoor Furniture Udyog</span>
                     </div>
                     <p class="client-desc">Custom furniture catalog and direct WhatsApp inquiry website.</p>
                 </div>
-                <a href="https://mansoor-furniture.netlify.app/" target="_blank" class="client-link">
+                <a href="https://mansoor-furniture.netlify.app/" target="_blank" rel="noopener" class="client-link">
                     <i class="fa-solid fa-globe"></i> Visit Live Website &rarr;
                 </a>
             </div>
 
-            <div class="client-card">
+            <div class="client-card shine-box">
                 <div>
                     <div class="client-header">
                         <span class="client-title">Kumar Vastu Builders</span>
                     </div>
                     <p class="client-desc">Construction &amp; Vastu-compliant builder website with project portfolio.</p>
                 </div>
-                <a href="https://kumarvastubuilders.in" target="_blank" class="client-link">
+                <a href="https://kumarvastubuilders.in" target="_blank" rel="noopener" class="client-link">
                     <i class="fa-solid fa-globe"></i> kumarvastubuilders.in &rarr;
                 </a>
             </div>
 
-            <div class="client-card">
+            <div class="client-card shine-box">
                 <div>
                     <div class="client-header">
                         <span class="client-title">Balvatika School</span>
                     </div>
                     <p class="client-desc">Pre-school website built for admissions, updates, and parent inquiries.</p>
                 </div>
-                <a href="https://balvatikaschool.netlify.app" target="_blank" class="client-link">
+                <a href="https://balvatikaschool.netlify.app" target="_blank" rel="noopener" class="client-link">
                     <i class="fa-solid fa-globe"></i> Visit Live Website &rarr;
                 </a>
             </div>
 
-            <div class="client-card">
+            <div class="client-card shine-box">
                 <div>
                     <div class="client-header">
                         <span class="client-title">Hotel Golden Plaza</span>
@@ -1943,19 +2058,19 @@
                 <span class="client-unavailable">No Website available Right Now</span>
             </div>
 
-            <div class="client-card">
+            <div class="client-card shine-box">
                 <div>
                     <div class="client-header">
                         <span class="client-title">Bandhan Wedding Planner</span>
                     </div>
                     <p class="client-desc">Google SEO &amp; Google Business Profile optimization service.</p>
                 </div>
-                <a href="https://share.google/E5rt4tonOc2TfeBs8" target="_blank" class="client-link">
+                <a href="https://share.google/E5rt4tonOc2TfeBs8" target="_blank" rel="noopener" class="client-link">
                     <i class="fa-solid fa-location-dot"></i> See GMB Profile &rarr;
                 </a>
             </div>
 
-            <div class="client-card">
+            <div class="client-card shine-box">
                 <div>
                     <div class="client-header">
                         <span class="client-title">Renu Press</span>
@@ -1963,12 +2078,12 @@
                     </div>
                     <p class="client-desc">Printing press service website currently under development.</p>
                 </div>
-                <a href="https://test-file-30.netlify.app" target="_blank" class="client-link">
+                <a href="https://test-file-30.netlify.app" target="_blank" rel="noopener" class="client-link">
                     <i class="fa-solid fa-globe"></i> Visit Live Website &rarr;
                 </a>
             </div>
 
-            <div class="client-card">
+            <div class="client-card shine-box">
                 <div>
                     <div class="client-header">
                         <span class="client-title">Saitica Hospital</span>
@@ -1979,7 +2094,7 @@
                 <span class="client-unavailable">Website not available</span>
             </div>
 
-            <div class="client-card">
+            <div class="client-card shine-box">
                 <div>
                     <div class="client-header">
                         <span class="client-title">Balajee Computers Saharsa</span>
@@ -1992,11 +2107,14 @@
         </div>
     </section>
 
-    <!-- 4. Industries / Designs We Serve -->
+    <!-- 4. Industries & Cities -->
     <section id="industries">
         <div class="section-header">
-            <h2 class="section-title">Industries &amp; Designs</h2>
-            <p class="section-subtitle">Custom strategies developed for local business sectors</p>
+            <div class="section-title-row">
+                <h2 class="section-title">Industries &amp; Cities</h2>
+                <a href="contact.html" class="see-more-link">See more &rarr;</a>
+            </div>
+            <p class="section-subtitle">Custom strategies developed for local business sectors across Saharsa, Madhepura, Purnia &amp; Supaul</p>
         </div>
 
         <div class="industries-grid">
@@ -2021,27 +2139,27 @@
         </div>
         <div class="faq-fullwidth-wrap">
             <div class="faq-list">
-                <a class="faq-item" href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20what%20are%20your%20consultation%20timings%3F" target="_blank">
+                <a class="faq-item" href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20what%20are%20your%20consultation%20timings%3F" target="_blank" rel="noopener">
                     <h4>1. What are your consultation timings?</h4>
                     <p>We offer 24 × 7 consultation support — tap to connect on WhatsApp.</p>
                 </a>
 
-                <a class="faq-item" href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20what%20is%20included%20in%20a%20website%20package%3F" target="_blank">
+                <a class="faq-item" href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20what%20is%20included%20in%20a%20website%20package%3F" target="_blank" rel="noopener">
                     <h4>2. What is included in a website package?</h4>
                     <p>Mobile-first responsive UI, fast loading speed, direct WhatsApp leads, and SEO setup.</p>
                 </a>
 
-                <a class="faq-item" href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20what%20is%20the%20pricing%20for%20Website%20Design%20and%20Google%20SEO%3F" target="_blank">
+                <a class="faq-item" href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20what%20is%20the%20pricing%20for%20Website%20Design%20and%20Google%20SEO%3F" target="_blank" rel="noopener">
                     <h4>3. How much do Website Design and Google SEO cost?</h4>
                     <p>Pricing depends on your scope — tap to get a custom quote with up to 50% discount.</p>
                 </a>
 
-                <a class="faq-item" href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20how%20long%20does%20project%20delivery%20take%3F" target="_blank">
+                <a class="faq-item" href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20how%20long%20does%20project%20delivery%20take%3F" target="_blank" rel="noopener">
                     <h4>4. How long does project delivery take?</h4>
                     <p>Most websites and digital menus are delivered on a fast, transparent timeline.</p>
                 </a>
 
-                <a class="faq-item" href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20do%20you%20also%20provide%20NFC%20Cards%20and%20AI%20Review%20QR%3F" target="_blank">
+                <a class="faq-item" href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20do%20you%20also%20provide%20NFC%20Cards%20and%20AI%20Review%20QR%3F" target="_blank" rel="noopener">
                     <h4>5. Do you also provide NFC Cards and AI Review QR?</h4>
                     <p>Yes — tap to order smart NFC cards and AI review portals for higher ratings.</p>
                 </a>
@@ -2052,24 +2170,40 @@
     <!-- 6. NARROW Footer -->
     <footer class="narrow-footer" id="business-info">
         <div class="nf-inner">
-            <div class="nf-brand-row">
-                <div class="nf-logo-wrap">
-                    <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW Logo">
-                </div>
-                <div class="nf-brand-text">
-                    <h3>NARROW</h3>
-                    <span>Web &bull; SEO &bull; Growth</span>
-                </div>
-            </div>
+            <div class="nf-top-grid">
+                <div>
+                    <div class="nf-brand-row">
+                        <div class="nf-logo-wrap">
+                            <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW Logo">
+                        </div>
+                        <div class="nf-brand-text">
+                            <h3>NARROW</h3>
+                            <span>Web &bull; SEO &bull; Growth</span>
+                        </div>
+                    </div>
 
-            <p class="nf-desc">
-                Modern websites, Google SEO, Social Media Marketing, Digital Menus, AI Review QR, and NFC Cards crafted to grow local businesses.
-            </p>
+                    <p class="nf-desc">
+                        Modern websites, Google SEO, Social Media Marketing, Digital Menus, Software Designing, AI Review QR, and NFC Cards crafted to grow local businesses.
+                    </p>
 
-            <div class="nf-socials">
-                <a href="https://www.instagram.com/_._narrow_._?knvt=MTBmaWlzMTF3MmJ0Mw==" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://youtube.com/@terexstudios?si=sm3D_7aVXAcJtmwD" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                <a href="https://www.linkedin.com/in/instanav-the-social-media-b99a42366?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <div class="nf-socials">
+                        <a href="https://www.instagram.com/_._narrow_._?knvt=YWx3MDFzeGN0cmZh" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://youtube.com/@narrowofficialsaharsa?si=rZHvPEaOosam5jNM" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://www.linkedin.com/in/narrow-technology-b99a42366?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="nf-pages-col">
+                    <div class="nf-heading">Pages</div>
+                    <ul class="nf-pages-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="clients.html">Clients</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
             </div>
 
             <div class="nf-cols">
@@ -2080,6 +2214,7 @@
                         <li><button type="button" onclick="openServiceDetail('seo')">Google SEO</button></li>
                         <li><button type="button" onclick="openServiceDetail('web')">Website Design</button></li>
                         <li><button type="button" onclick="openServiceDetail('menu')">Digital Menu</button></li>
+                        <li><button type="button" onclick="openServiceDetail('software')">Software Designing</button></li>
                         <li><button type="button" onclick="openServiceDetail('aiqr')">AI Review QR</button></li>
                         <li><button type="button" onclick="openServiceDetail('nfc')">NFC Cards</button></li>
                     </ul>
@@ -2090,8 +2225,8 @@
                     <div class="nf-contact-list">
                         <div><i class="fa-solid fa-envelope"></i> <a href="mailto:narrowgroupofficial@gmail.com">narrowgroupofficial@gmail.com</a></div>
                         <div><i class="fa-solid fa-user"></i> <a href="tel:8252820115">Abhinav Mishra: +91 8252820115</a></div>
-                        <div><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/918252820115" target="_blank">WhatsApp: +91 8252820115</a></div>
-                        <div><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/919473288589" target="_blank">Riyansh Rajput: +91 94732 88589</a></div>
+                        <div><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/918252820115" target="_blank" rel="noopener">WhatsApp: +91 8252820115</a></div>
+                        <div><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/919473288589" target="_blank" rel="noopener">Riyansh Rajput: +91 94732 88589</a></div>
                     </div>
                 </div>
             </div>
@@ -2112,7 +2247,7 @@
                 <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW">
                 <span>NARROW</span>
             </a>
-            <a href="https://wa.me/918252820115" target="_blank" class="sd-book-btn">Book Now</a>
+            <a href="https://wa.me/918252820115" target="_blank" rel="noopener" class="sd-book-btn">Book Now</a>
         </div>
 
         <div class="sd-ticker" aria-label="Service announcements">
@@ -2149,25 +2284,25 @@
                 <h3 class="sd-subhead">Why clients pick us</h3>
                 <ul class="sd-list" id="sd-list"></ul>
 
-                <a href="https://wa.me/918252820115" target="_blank" class="sd-wa-outline" id="sd-wa-link">
+                <a href="https://wa.me/918252820115" target="_blank" rel="noopener" class="sd-wa-outline" id="sd-wa-link">
                     <i class="fa-brands fa-whatsapp"></i> WhatsApp
                 </a>
 
                 <div class="sd-clients-head">
                     <h3>View Clients</h3>
-                    <button type="button" class="sd-view-clients-btn" onclick="jumpToClients()">View Clients</button>
+                    <a href="clients.html" class="sd-view-clients-btn">View Clients</a>
                 </div>
             </div>
 
             <div class="sd-clients-marquee">
                 <div class="sd-clients-track">
+                    <div class="sd-preview-item"><strong>Saharsa Interior House</strong>saharasainteriorhouse.com</div>
                     <div class="sd-preview-item"><strong>Suman Roy Enterprises</strong>Business &amp; services site</div>
                     <div class="sd-preview-item"><strong>Raj Camera Shop</strong>Camera &amp; gear rental platform</div>
                     <div class="sd-preview-item"><strong>Champaran Handi Mutton</strong>Food outlet &amp; ordering portal</div>
                     <div class="sd-preview-item"><strong>Babaomdevdigitalstudio</strong>Studio social &amp; portfolio</div>
                     <div class="sd-preview-item"><strong>Manipal Dental Care</strong>Clinic booking web app</div>
                     <div class="sd-preview-item"><strong>Yaden Colour Lab</strong>Photo framing &amp; WhatsApp ordering</div>
-                    <div class="sd-preview-item"><strong>Saharsa Interior House</strong>saharasainteriorhouse.com</div>
                     <div class="sd-preview-item"><strong>H.K Interio</strong>hkinterio.shop</div>
                     <div class="sd-preview-item"><strong>Mansoor Furniture Udyog</strong>Furniture catalog &amp; WhatsApp</div>
                     <div class="sd-preview-item"><strong>Kumar Vastu Builders</strong>kumarvastubuilders.in</div>
@@ -2178,13 +2313,13 @@
                     <div class="sd-preview-item"><strong>Saitica Hospital</strong>Working</div>
                     <div class="sd-preview-item"><strong>Balajee Computers Saharsa</strong>Working</div>
 
+                    <div class="sd-preview-item"><strong>Saharsa Interior House</strong>saharasainteriorhouse.com</div>
                     <div class="sd-preview-item"><strong>Suman Roy Enterprises</strong>Business &amp; services site</div>
                     <div class="sd-preview-item"><strong>Raj Camera Shop</strong>Camera &amp; gear rental platform</div>
                     <div class="sd-preview-item"><strong>Champaran Handi Mutton</strong>Food outlet &amp; ordering portal</div>
                     <div class="sd-preview-item"><strong>Babaomdevdigitalstudio</strong>Studio social &amp; portfolio</div>
                     <div class="sd-preview-item"><strong>Manipal Dental Care</strong>Clinic booking web app</div>
                     <div class="sd-preview-item"><strong>Yaden Colour Lab</strong>Photo framing &amp; WhatsApp ordering</div>
-                    <div class="sd-preview-item"><strong>Saharsa Interior House</strong>saharasainteriorhouse.com</div>
                     <div class="sd-preview-item"><strong>H.K Interio</strong>hkinterio.shop</div>
                     <div class="sd-preview-item"><strong>Mansoor Furniture Udyog</strong>Furniture catalog &amp; WhatsApp</div>
                     <div class="sd-preview-item"><strong>Kumar Vastu Builders</strong>kumarvastubuilders.in</div>
@@ -2210,20 +2345,37 @@
 
         <div class="narrow-footer">
             <div class="nf-inner">
-                <div class="nf-brand-row">
-                    <div class="nf-logo-wrap">
-                        <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW Logo">
+                <div class="nf-top-grid">
+                    <div>
+                        <div class="nf-brand-row">
+                            <div class="nf-logo-wrap">
+                                <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW Logo">
+                            </div>
+                            <div class="nf-brand-text">
+                                <h3>NARROW</h3>
+                                <span>Web &bull; SEO &bull; Growth</span>
+                            </div>
+                        </div>
+                        <div class="nf-socials">
+                            <a href="https://www.instagram.com/_._narrow_._?knvt=YWx3MDFzeGN0cmZh" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://youtube.com/@narrowofficialsaharsa?si=rZHvPEaOosam5jNM" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                            <a href="https://www.linkedin.com/in/narrow-technology-b99a42366?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
                     </div>
-                    <div class="nf-brand-text">
-                        <h3>NARROW</h3>
-                        <span>Web &bull; SEO &bull; Growth</span>
+
+                    <div class="nf-pages-col">
+                        <div class="nf-heading">Pages</div>
+                        <ul class="nf-pages-list">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="clients.html">Clients</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        </ul>
                     </div>
                 </div>
-                <div class="nf-socials">
-                    <a href="https://www.instagram.com/_._narrow_._?knvt=MTBmaWlzMTF3MmJ0Mw==" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://youtube.com/@terexstudios?si=sm3D_7aVXAcJtmwD" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="https://www.linkedin.com/in/instanav-the-social-media-b99a42366?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                </div>
+
                 <div class="nf-cols">
                     <div>
                         <div class="nf-heading">Services</div>
@@ -2232,6 +2384,7 @@
                             <li><button type="button" onclick="openServiceDetail('seo')">Google SEO</button></li>
                             <li><button type="button" onclick="openServiceDetail('web')">Website Design</button></li>
                             <li><button type="button" onclick="openServiceDetail('menu')">Digital Menu</button></li>
+                            <li><button type="button" onclick="openServiceDetail('software')">Software Designing</button></li>
                             <li><button type="button" onclick="openServiceDetail('aiqr')">AI Review QR</button></li>
                             <li><button type="button" onclick="openServiceDetail('nfc')">NFC Cards</button></li>
                         </ul>
@@ -2242,8 +2395,8 @@
                         <div class="nf-contact-list">
                             <div><i class="fa-solid fa-envelope"></i> <a href="mailto:narrowgroupofficial@gmail.com">narrowgroupofficial@gmail.com</a></div>
                             <div><i class="fa-solid fa-user"></i> <a href="tel:8252820115">Abhinav Mishra: +91 8252820115</a></div>
-                            <div><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/918252820115" target="_blank">WhatsApp: +91 8252820115</a></div>
-                            <div><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/919473288589" target="_blank">Riyansh Rajput: +91 94732 88589</a></div>
+                            <div><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/918252820115" target="_blank" rel="noopener">WhatsApp: +91 8252820115</a></div>
+                            <div><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/919473288589" target="_blank" rel="noopener">Riyansh Rajput: +91 94732 88589</a></div>
                         </div>
                     </div>
                 </div>
@@ -2264,7 +2417,7 @@
                 <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW">
                 <span>NARROW</span>
             </a>
-            <a href="https://wa.me/918252820115" target="_blank" class="sd-book-btn">Book Now</a>
+            <a href="https://wa.me/918252820115" target="_blank" rel="noopener" class="sd-book-btn">Book Now</a>
         </div>
 
         <div class="sd-ticker" aria-label="Admin announcements">
@@ -2323,13 +2476,29 @@
 
         <footer class="narrow-footer">
             <div class="nf-inner">
-                <div class="nf-brand-row">
-                    <div class="nf-logo-wrap">
-                        <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW Logo">
+                <div class="nf-top-grid">
+                    <div>
+                        <div class="nf-brand-row">
+                            <div class="nf-logo-wrap">
+                                <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW Logo">
+                            </div>
+                            <div class="nf-brand-text">
+                                <h3>NARROW</h3>
+                                <span>Web &bull; SEO &bull; Growth</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="nf-brand-text">
-                        <h3>NARROW</h3>
-                        <span>Web &bull; SEO &bull; Growth</span>
+
+                    <div class="nf-pages-col">
+                        <div class="nf-heading">Pages</div>
+                        <ul class="nf-pages-list">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="clients.html">Clients</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        </ul>
                     </div>
                 </div>
 
@@ -2341,6 +2510,7 @@
                             <li><button type="button" onclick="openServiceDetail('seo')">Google SEO</button></li>
                             <li><button type="button" onclick="openServiceDetail('web')">Website Design</button></li>
                             <li><button type="button" onclick="openServiceDetail('menu')">Digital Menu</button></li>
+                            <li><button type="button" onclick="openServiceDetail('software')">Software Designing</button></li>
                             <li><button type="button" onclick="openServiceDetail('aiqr')">AI Review QR</button></li>
                             <li><button type="button" onclick="openServiceDetail('nfc')">NFC Cards</button></li>
                         </ul>
@@ -2351,8 +2521,8 @@
                         <div class="nf-contact-list">
                             <div><i class="fa-solid fa-envelope"></i> <a href="mailto:narrowgroupofficial@gmail.com">narrowgroupofficial@gmail.com</a></div>
                             <div><i class="fa-solid fa-user"></i> <a href="tel:8252820115">Abhinav Mishra: +91 8252820115</a></div>
-                            <div><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/918252820115" target="_blank">WhatsApp: +91 8252820115</a></div>
-                            <div><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/919473288589" target="_blank">Riyansh Rajput: +91 94732 88589</a></div>
+                            <div><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/918252820115" target="_blank" rel="noopener">WhatsApp: +91 8252820115</a></div>
+                            <div><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/919473288589" target="_blank" rel="noopener">Riyansh Rajput: +91 94732 88589</a></div>
                         </div>
                     </div>
                 </div>
@@ -2382,6 +2552,7 @@
                     <option value="Google SEO">Google SEO</option>
                     <option value="Social Media Marketing">Social Media Marketing</option>
                     <option value="Digital Menu">Digital Menu</option>
+                    <option value="Software Designing">Software Designing</option>
                     <option value="AI Review QR">AI Review QR</option>
                     <option value="NFC Cards">NFC Cards</option>
                 </select>
@@ -2397,7 +2568,6 @@
 
     <!-- Scripts -->
     <script>
-        // --- FIREBASE SETUP ---
         const firebaseConfig = {
             apiKey: "AIzaSyA5bRthLtjz_IZ0pHXIx3BMfr-l6hd6ZxU",
             authDomain: "yaaden-39825.firebaseapp.com",
@@ -2412,7 +2582,10 @@
         const db = firebase.database();
         const leadsRef = db.ref('narrow_leads');
 
-        // --- 4-SECOND DEMO POPUP ---
+        const escapeHtml = (str) => String(str || '').replace(/[&<>"']/g, (m) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+
         const demoPopup = document.getElementById('demo-popup-overlay');
         function openDemoPopup() {
             demoPopup.classList.add('active');
@@ -2421,7 +2594,9 @@
             demoPopup.classList.remove('active');
         }
         setTimeout(() => {
-            if (!document.getElementById('admin-page-view').classList.contains('active')) {
+            const intro = document.getElementById('intro-overlay');
+            const introVisible = intro && intro.style.display !== 'none' && !intro.classList.contains('hide');
+            if (!introVisible && !document.getElementById('admin-page-view').classList.contains('active')) {
                 openDemoPopup();
             }
         }, 4000);
@@ -2471,7 +2646,6 @@
             });
         });
 
-        // --- SERVICE DETAIL DATA ---
         const serviceData = {
             smm: {
                 title: 'Social Media Marketing',
@@ -2517,6 +2691,17 @@
                     'Direct WhatsApp order integration'
                 ]
             },
+            software: {
+                title: 'Software Designing',
+                subtitle: 'UI/UX wireframes, app dashboards, and MVP concepts',
+                desc: 'We design clean software interfaces, customer loyalty portals, and practical product flows before full-scale development.',
+                points: [
+                    'App-style UI/UX wireframes & flows',
+                    'QR loyalty & dashboard concepts',
+                    'Mobile-first interaction prototypes',
+                    'Ready for fast engineering handoff'
+                ]
+            },
             aiqr: {
                 title: 'AI Review QR',
                 subtitle: 'Smart QR review portals that boost your Google ratings',
@@ -2557,7 +2742,7 @@
             document.getElementById('sd-desc').textContent = data.desc;
 
             const list = document.getElementById('sd-list');
-            list.innerHTML = data.points.map(p => `<li><i class="fa-regular fa-circle-check"></i> ${p}</li>`).join('');
+            list.innerHTML = data.points.map(p => `<li><i class="fa-regular fa-circle-check"></i> ${escapeHtml(p)}</li>`).join('');
 
             const msg = encodeURIComponent(`Hi NARROW, I am interested in ${data.title}.`);
             document.getElementById('sd-wa-link').href = `https://wa.me/918252820115?text=${msg}`;
@@ -2574,14 +2759,6 @@
             document.body.style.overflow = 'auto';
         }
 
-        function jumpToClients() {
-            closeServiceDetail();
-            setTimeout(() => {
-                document.getElementById('clients').scrollIntoView({ behavior: 'smooth' });
-            }, 100);
-        }
-
-        // --- ADMIN PAGE & FIREBASE LEADS ---
         const adminLoginCard = document.getElementById('admin-login-card');
         const adminDashPanel = document.getElementById('admin-dashboard-panel');
         const leadsListEl = document.getElementById('leads-list');
@@ -2626,14 +2803,14 @@
                     return `
                         <div class="lead-card">
                             <div class="lead-info">
-                                <h4>${item.name || 'No Name'}</h4>
-                                <p><i class="fa-solid fa-phone"></i> ${item.phone || '-'}</p>
-                                <p><i class="fa-solid fa-briefcase"></i> ${item.service || '-'}</p>
-                                <div class="lead-time"><i class="fa-regular fa-clock"></i> ${item.time || ''}</div>
+                                <h4>${escapeHtml(item.name || 'No Name')}</h4>
+                                <p><i class="fa-solid fa-phone"></i> ${escapeHtml(item.phone || '-')}</p>
+                                <p><i class="fa-solid fa-briefcase"></i> ${escapeHtml(item.service || '-')}</p>
+                                <div class="lead-time"><i class="fa-regular fa-clock"></i> ${escapeHtml(item.time || '')}</div>
                             </div>
                             <div class="lead-actions">
-                                <a href="https://wa.me/${waPhone}" target="_blank" class="lead-wa-btn"><i class="fa-brands fa-whatsapp"></i> Chat</a>
-                                <button type="button" class="lead-delete-btn" onclick="deleteLead('${id}')"><i class="fa-solid fa-trash"></i> Delete</button>
+                                <a href="https://wa.me/${encodeURIComponent(waPhone)}" target="_blank" rel="noopener" class="lead-wa-btn"><i class="fa-brands fa-whatsapp"></i> Chat</a>
+                                <button type="button" class="lead-delete-btn" onclick="deleteLead('${escapeHtml(id)}')"><i class="fa-solid fa-trash"></i> Delete</button>
                             </div>
                         </div>
                     `;
@@ -2671,12 +2848,12 @@
             }
         });
 
-        // --- SERVICES CAROUSEL ---
         const scroller = document.getElementById('services-scroller');
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (scroller) {
             scroller.innerHTML += scroller.innerHTML;
 
-            let isPaused = false;
+            let isPaused = prefersReducedMotion;
             let resumeTimer = null;
             let isPointerDown = false;
             let startX = 0;
@@ -2685,6 +2862,7 @@
 
             const pauseAuto = () => { isPaused = true; clearTimeout(resumeTimer); };
             const scheduleResume = () => {
+                if (prefersReducedMotion) return;
                 clearTimeout(resumeTimer);
                 resumeTimer = setTimeout(() => { isPaused = false; }, 1800);
             };
@@ -2730,7 +2908,6 @@
             requestAnimationFrame(autoStep);
         }
 
-        // --- INTRO VIDEO LOGIC ---
         const introOverlay = document.getElementById('intro-overlay');
         const introVideo = document.getElementById('intro-video');
         const skipBtn = document.getElementById('skip-intro-btn');
@@ -2766,7 +2943,6 @@
             introVideo.addEventListener('ended', closeIntro);
         }
 
-        // --- INFINITE BACKGROUND VIDEO LOGIC ---
         const bgVideo = document.getElementById('bg-video');
         if (bgVideo) {
             bgVideo.muted = true;
