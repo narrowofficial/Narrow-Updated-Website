@@ -5,53 +5,611 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us | NARROW</title>
   <link rel="canonical" href="https://narrowofficial.com/contact.html" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans',sans-serif; }
-    body { background:#050505; color:#f8fafc; line-height:1.6; }
-    .topbar { position:sticky; top:0; background:rgba(0,0,0,0.92); border-bottom:1px solid rgba(255,255,255,0.14); padding:14px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; z-index:100; }
-    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; font-family:'Space Grotesk',sans-serif; font-weight:800; letter-spacing:2px; font-size:16px; }
-    .brand img { width:34px; height:34px; object-fit:contain; border-radius:6px; }
-    .nav { display:flex; gap:14px; flex-wrap:wrap; }
-    .nav a { color:#cbd5e1; text-decoration:none; font-size:13px; font-weight:600; }
-    .nav a:hover, .nav a.active { color:#fbbf24; }
-    .container { max-width:800px; margin:0 auto; padding:42px 20px 60px; }
-    h1 { font-family:'Cormorant Garamond',serif; font-size:40px; color:#fbbf24; margin-bottom:10px; }
-    p { color:#cbd5e1; font-size:14px; margin-bottom:24px; }
-    .contact-card { background:#0e0e0e; border:1px solid rgba(255,255,255,0.14); border-radius:16px; padding:26px; display:grid; gap:14px; }
-    .item { display:flex; align-items:center; gap:12px; font-size:14.5px; }
-    .item i { color:#fbbf24; width:22px; text-align:center; font-size:17px; }
-    .item a { color:#fff; text-decoration:none; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#25D366; color:#000; padding:12px 22px; border-radius:10px; text-decoration:none; font-weight:800; font-size:14px; margin-top:10px; }
-    footer { border-top:1px solid rgba(255,255,255,0.14); padding:24px 20px; text-align:center; color:#94a3b8; font-size:12px; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #050505; color: #f8fafc; line-height: 1.6; overflow-x: hidden; }
+
+    /* Sticky Header Group */
+    .sticky-header { position: sticky; top: 0; z-index: 1000; width: 100%; }
+    .topbar {
+      background: rgba(5, 5, 5, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800; letter-spacing: 2px; font-size: 17px;
+    }
+    .brand img { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; }
+    .book-btn {
+      background: #fbbf24; color: #050505;
+      text-decoration: none; font-weight: 700; font-size: 13px;
+      padding: 9px 18px; border-radius: 999px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .book-btn:hover { background: #f59e0b; transform: scale(1.03); }
+
+    /* Running Headline Ticker */
+    .ticker-wrap {
+      background: #0b0b0b;
+      border-top: 1px solid rgba(251, 191, 36, 0.22);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+      overflow: hidden; white-space: nowrap;
+      padding: 8px 0; font-size: 12px; font-weight: 600;
+      color: #f8fafc; letter-spacing: 0.4px;
+    }
+    .ticker-track { display: inline-block; animation: marquee 20s linear infinite; }
+    .ticker-track span { margin: 0 18px; }
+    .ticker-track .dot { color: #fbbf24; margin: 0 4px; }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* Scroll-Reveal Text & Element Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 0 32px;
+      border-bottom: 2px solid #fbbf24;
+      background: radial-gradient(circle at top left, rgba(251, 191, 36, 0.08), transparent 60%);
+    }
+    .breadcrumb {
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: #fbbf24; margin-bottom: 12px;
+    }
+    .breadcrumb a { color: #fbbf24; text-decoration: none; opacity: 0.85; }
+    .breadcrumb a:hover { opacity: 1; text-decoration: underline; }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 7vw, 52px);
+      font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 12px;
+    }
+    .hero p { color: #cbd5e1; font-size: 15px; max-width: 640px; margin-bottom: 18px; }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 18px;
+      font-size: 13.5px; font-weight: 600; color: #f8fafc;
+    }
+    .hero-badges span i { color: #fbbf24; margin-right: 6px; }
+
+    /* Sections */
+    .section { padding: 38px 0; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 18px; gap: 10px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 700; color: #fbbf24; line-height: 1.15;
+    }
+    .back-link { color: #e2e8f0; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .back-link:hover { color: #fbbf24; }
+
+    /* Clean Glowing Green Ticks */
+    .tick-list {
+      list-style: none;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 28px;
+    }
+    .tick-list li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 14.5px; font-weight: 600; color: #f8fafc;
+    }
+    .tick-list li i {
+      color: #22c55e; font-size: 18px; flex-shrink: 0;
+      text-shadow: 0 0 10px rgba(34, 197, 94, 0.85), 0 0 20px rgba(34, 197, 94, 0.55);
+    }
+
+    /* Rotating Border-Only Shine (Direct Contact Cards Only) */
+    @property --shine-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+    @keyframes shineSpin { to { --shine-angle: 360deg; } }
+
+    .shine-card {
+      position: relative;
+      background: #0e0e0e;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 0;
+      transition: transform 0.25s;
+    }
+    .shine-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--shine-angle),
+        rgba(255, 255, 255, 0.12) 0deg,
+        rgba(255, 255, 255, 0.12) 265deg,
+        #fbbf24 305deg,
+        #fef08a 330deg,
+        #fbbf24 350deg,
+        rgba(255, 255, 255, 0.12) 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      animation: shineSpin 4.5s linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .shine-card:hover { transform: translateY(-4px); }
+    .shine-card:hover::before { animation-duration: 2.2s; }
+
+    /* Contact Cards Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .c-card-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .c-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #fbbf24; color: #050505;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .c-card-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #fff; }
+    .c-card-body p { font-size: 13px; color: #94a3b8; }
+    .c-link {
+      color: #fbbf24; text-decoration: none; font-size: 13.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 4px;
+      word-break: break-word;
+    }
+    .c-link:hover { color: #fef08a; }
+
+    /* Editorial Line-Divided 4 Cities Section (No Rectangles, No Backgrounds) */
+    .cities-section {
+      background: radial-gradient(circle at top left, rgba(251, 191, 36, 0.08), transparent 60%), #050505;
+      border-top: 2px solid #fbbf24;
+      padding: 44px 0 48px;
+    }
+    .cities-head { margin-bottom: 24px; }
+    .cities-head p { color: #cbd5e1; font-size: 14.5px; max-width: 640px; margin-top: 8px; }
+
+    .city-line-list {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .city-line-item {
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .city-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .city-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .city-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 6vw, 46px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.05;
+    }
+    .city-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #fbbf24;
+    }
+    .city-about {
+      color: #cbd5e1;
+      font-size: 14px;
+      max-width: 720px;
+    }
+
+    /* Vertical Left-to-Right Scrolling Client Names (Plain Text Only) */
+    .city-scroll-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px dashed rgba(251, 191, 36, 0.25);
+      padding-top: 12px;
+      margin-top: 4px;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    }
+    .city-scroll-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      animation: scrollLeftToRight 22s linear infinite;
+    }
+    .city-scroll-track.slow { animation-duration: 28s; }
+    .city-scroll-track span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #f8fafc;
+    }
+    .city-scroll-track .sep {
+      color: #fbbf24;
+      font-size: 12px;
+    }
+    @keyframes scrollLeftToRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    /* Full-Width Book Demo Banner */
+    .demo-full {
+      width: 100%;
+      background: #0e0e0e;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 36px 20px;
+    }
+    .demo-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .demo-inner h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: #fff; margin-bottom: 6px; }
+    .demo-inner p { color: #cbd5e1; font-size: 14px; max-width: 540px; }
+    .demo-btn {
+      background: #25D366; color: #050505;
+      padding: 13px 26px; border-radius: 8px;
+      text-decoration: none; font-weight: 800; font-size: 13px;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+
+    /* Footer */
+    footer { background: #050505; padding: 40px 20px 28px; }
+    .footer-inner {
+      max-width: 960px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .footer-brand img { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(251, 191, 36, 0.4); object-fit: contain; }
+    .footer-brand span { font-family: 'Space Grotesk', sans-serif; font-weight: 800; letter-spacing: 2px; font-size: 18px; }
+    .footer-tagline { color: #fbbf24; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+    .social-row { display: flex; align-items: center; gap: 12px; }
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #111; border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 16px;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .social-btn:hover { border-color: #fbbf24; color: #fbbf24; transform: translateY(-2px); }
+    .footer-col h5 { color: #fbbf24; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+    .footer-col a, .footer-col p { display: block; color: #cbd5e1; text-decoration: none; font-size: 13.5px; margin-bottom: 8px; }
+    .footer-col a:hover { color: #fbbf24; }
+    .copy { text-align: center; color: #64748b; font-size: 12px; margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .shine-card::before, .ticker-track, .city-scroll-track { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a href="index.html" class="brand"><img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW"> NARROW</a>
-    <nav class="nav">
-      <a href="index.html">Home</a>
-      <a href="about.html">About Us</a>
-      <a href="services.html">Services</a>
-      <a href="clients.html">Clients</a>
-      <a href="contact.html" class="active">Contact</a>
-    </nav>
-  </header>
 
-  <main class="container">
-    <h1>Contact NARROW</h1>
-    <p>Book a 24 × 7 consultation or connect directly with our team for websites, Google SEO, Digital Menus, and NFC Cards.</p>
+  <!-- Sticky Navbar + Headline Banner -->
+  <div class="sticky-header">
+    <header class="topbar">
+      <a href="index.html" class="brand">
+        <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW Logo">
+        NARROW
+      </a>
+      <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20want%20to%20book%20a%20consultation." target="_blank" class="book-btn">Book Now</a>
+    </header>
 
-    <div class="contact-card">
-      <div class="item"><i class="fa-solid fa-envelope"></i> <a href="mailto:narrowgroupofficial@gmail.com">narrowgroupofficial@gmail.com</a></div>
-      <div class="item"><i class="fa-solid fa-user"></i> <a href="tel:8252820115">Abhinav Mishra: +91 8252820115</a></div>
-      <div class="item"><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/918252820115" target="_blank">WhatsApp: +91 8252820115</a></div>
-      <div class="item"><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/919473288589" target="_blank">Riyansh Rajput: +91 94732 88589</a></div>
-      <a href="https://wa.me/918252820115" target="_blank" class="btn"><i class="fa-brands fa-whatsapp"></i> Start WhatsApp Chat</a>
+    <div class="ticker-wrap">
+      <div class="ticker-track">
+        <span>Book consult timings 24 × 7</span><span class="dot">•</span>
+        <span>Saharsa's Best Digital Marketing Agency</span><span class="dot">•</span>
+        <span>Now serving Saharsa, Madhepura, Purnia &amp; Supaul</span><span class="dot">•</span>
+        <span>Book consult timings 24 × 7</span><span class="dot">•</span>
+        <span>Saharsa's Best Digital Marketing Agency</span><span class="dot">•</span>
+        <span>Now serving Saharsa, Madhepura, Purnia &amp; Supaul</span><span class="dot">•</span>
+      </div>
     </div>
-  </main>
+  </div>
 
-  <footer>&copy; 2026 NARROW. All rights reserved.</footer>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb reveal"><a href="index.html">HOME</a> / CONTACT</div>
+      <h1 class="reveal">Contact NARROW</h1>
+      <p class="reveal">Book a 24 × 7 consultation or connect directly with our founders across WhatsApp, Email, Instagram, YouTube, and LinkedIn.</p>
+      <div class="hero-badges reveal">
+        <span><i class="fa-solid fa-check"></i> Direct Founder Connect</span>
+        <span><i class="fa-solid fa-check"></i> 4 Cities Active</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Contact & Social Cards -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">Reach Our Team &amp; Socials</h2>
+        <a href="index.html" class="back-link">&larr; Back</a>
+      </div>
+
+      <ul class="tick-list reveal">
+        <li><i class="fa-regular fa-circle-check"></i> <span>24 × 7 Consultation</span></li>
+        <li><i class="fa-regular fa-circle-check"></i> <span>Fast WhatsApp Reply</span></li>
+        <li><i class="fa-regular fa-circle-check"></i> <span>1 Year Service &amp; Support</span></li>
+        <li><i class="fa-regular fa-circle-check"></i> <span>Serving 4 Cities in Bihar</span></li>
+      </ul>
+
+      <div class="contact-grid">
+        <div class="shine-card reveal">
+          <div class="c-card-body">
+            <div class="c-icon"><i class="fa-solid fa-user"></i></div>
+            <h3>Abhinav Mishra</h3>
+            <p>Co-Founder • Call or WhatsApp</p>
+            <a href="tel:8252820115" class="c-link">+91 8252820115 &rarr;</a>
+          </div>
+        </div>
+
+        <div class="shine-card reveal">
+          <div class="c-card-body">
+            <div class="c-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <h3>Riyansh Rajput</h3>
+            <p>Co-Founder • WhatsApp Direct</p>
+            <a href="https://wa.me/919473288589" target="_blank" rel="noopener" class="c-link">+91 94732 88589 &rarr;</a>
+          </div>
+        </div>
+
+        <div class="shine-card reveal">
+          <div class="c-card-body">
+            <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
+            <h3>Official Email</h3>
+            <p>Business inquiries &amp; proposals</p>
+            <a href="mailto:narrowgroupofficial@gmail.com" class="c-link">narrowgroupofficial@gmail.com &rarr;</a>
+          </div>
+        </div>
+
+        <div class="shine-card reveal">
+          <div class="c-card-body">
+            <div class="c-icon"><i class="fa-brands fa-instagram"></i></div>
+            <h3>Instagram</h3>
+            <p>Reels, designs &amp; live client work</p>
+            <a href="https://www.instagram.com/_._narrow_._?knvt=YWx3MDFzeGN0cmZh" target="_blank" rel="noopener" class="c-link">@_._narrow_._ &rarr;</a>
+          </div>
+        </div>
+
+        <div class="shine-card reveal">
+          <div class="c-card-body">
+            <div class="c-icon"><i class="fa-brands fa-youtube"></i></div>
+            <h3>YouTube</h3>
+            <p>Tutorials, showcases &amp; agency updates</p>
+            <a href="https://youtube.com/@narrowofficialsaharsa?si=rZHvPEaOosam5jNM" target="_blank" rel="noopener" class="c-link">@narrowofficialsaharsa &rarr;</a>
+          </div>
+        </div>
+
+        <div class="shine-card reveal">
+          <div class="c-card-body">
+            <div class="c-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+            <h3>LinkedIn</h3>
+            <p>Connect with NARROW professionally</p>
+            <a href="https://www.linkedin.com/in/narrow-technology-b99a42366?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="c-link">NARROW Technology &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Headline Just Above 4 Cities -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>NARROW operates across 4 major cities</span><span class="dot">•</span>
+      <span>Saharsa • Madhepura • Purnia • Supaul</span><span class="dot">•</span>
+      <span>Local SEO &amp; Web Design across Bihar</span><span class="dot">•</span>
+      <span>NARROW operates across 4 major cities</span><span class="dot">•</span>
+      <span>Saharsa • Madhepura • Purnia • Supaul</span><span class="dot">•</span>
+      <span>Local SEO &amp; Web Design across Bihar</span><span class="dot">•</span>
+    </div>
+  </div>
+
+  <!-- Editorial Line-Divided 4 Cities Section -->
+  <section class="cities-section">
+    <div class="container">
+      <div class="cities-head reveal">
+        <h2 class="section-title">We Are Present In 4 Cities</h2>
+        <p>Clean left-to-right lines, zero card boxes—our home market and active executive-run client footprint across Kosi &amp; Seemanchal.</p>
+      </div>
+
+      <div class="city-line-list">
+        <!-- Saharsa -->
+        <div class="city-line-item reveal">
+          <div class="city-top-row">
+            <div class="city-title-group">
+              <h3 class="city-name">Saharsa</h3>
+              <span class="city-tag">Home Market • HQ</span>
+            </div>
+          </div>
+          <p class="city-about">This is NARROW's home market and headquarters, managed directly by our core team for websites, Google Maps SEO, digital menus, and local branding.</p>
+          <div class="city-scroll-wrap">
+            <div class="city-scroll-track slow">
+              <span>Yaaden Colour Lab</span><span class="sep">/</span>
+              <span>Mansoor Furniture Udyog</span><span class="sep">/</span>
+              <span>H.K Interio</span><span class="sep">/</span>
+              <span>Saharsa Interior House</span><span class="sep">/</span>
+              <span>Kumar Vastu Builders</span><span class="sep">/</span>
+              <span>Balvatika School</span><span class="sep">/</span>
+              <span>Suman Roy Enterprises</span><span class="sep">/</span>
+              <span>Raj Camera Shop</span><span class="sep">/</span>
+              <span>Manipal Dental Care</span><span class="sep">/</span>
+              <span>Bandhan Wedding Planner</span><span class="sep">/</span>
+              <span>Hotel Golden Plaza</span><span class="sep">/</span>
+              <span>Renu Press</span><span class="sep">/</span>
+              <span>Yaaden Colour Lab</span><span class="sep">/</span>
+              <span>Mansoor Furniture Udyog</span><span class="sep">/</span>
+              <span>H.K Interio</span><span class="sep">/</span>
+              <span>Saharsa Interior House</span><span class="sep">/</span>
+              <span>Kumar Vastu Builders</span><span class="sep">/</span>
+              <span>Balvatika School</span><span class="sep">/</span>
+              <span>Suman Roy Enterprises</span><span class="sep">/</span>
+              <span>Raj Camera Shop</span><span class="sep">/</span>
+              <span>Manipal Dental Care</span><span class="sep">/</span>
+              <span>Bandhan Wedding Planner</span><span class="sep">/</span>
+              <span>Hotel Golden Plaza</span><span class="sep">/</span>
+              <span>Renu Press</span><span class="sep">/</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Madhepura -->
+        <div class="city-line-item reveal">
+          <div class="city-top-row">
+            <div class="city-title-group">
+              <h3 class="city-name">Madhepura</h3>
+              <span class="city-tag">Active Market</span>
+            </div>
+          </div>
+          <p class="city-about">This is NARROW active market running through executives.</p>
+          <div class="city-scroll-wrap">
+            <div class="city-scroll-track">
+              <span>Rang Mahal</span><span class="sep">/</span>
+              <span>Gitanjali Studio</span><span class="sep">/</span>
+              <span>Rang Mahal</span><span class="sep">/</span>
+              <span>Gitanjali Studio</span><span class="sep">/</span>
+              <span>Rang Mahal</span><span class="sep">/</span>
+              <span>Gitanjali Studio</span><span class="sep">/</span>
+              <span>Rang Mahal</span><span class="sep">/</span>
+              <span>Gitanjali Studio</span><span class="sep">/</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Purnia -->
+        <div class="city-line-item reveal">
+          <div class="city-top-row">
+            <div class="city-title-group">
+              <h3 class="city-name">Purnia</h3>
+              <span class="city-tag">Active Market</span>
+            </div>
+          </div>
+          <p class="city-about">This is NARROW active market running through executives.</p>
+          <div class="city-scroll-wrap">
+            <div class="city-scroll-track">
+              <span>Print World</span><span class="sep">/</span>
+              <span>Print World</span><span class="sep">/</span>
+              <span>Print World</span><span class="sep">/</span>
+              <span>Print World</span><span class="sep">/</span>
+              <span>Print World</span><span class="sep">/</span>
+              <span>Print World</span><span class="sep">/</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supaul -->
+        <div class="city-line-item reveal">
+          <div class="city-top-row">
+            <div class="city-title-group">
+              <h3 class="city-name">Supaul</h3>
+              <span class="city-tag">Active Market</span>
+            </div>
+          </div>
+          <p class="city-about">This is NARROW active market running through executives.</p>
+          <div class="city-scroll-wrap">
+            <div class="city-scroll-track">
+              <span>Raghav Wedding Planner</span><span class="sep">/</span>
+              <span>Raghav Wedding Planner</span><span class="sep">/</span>
+              <span>Raghav Wedding Planner</span><span class="sep">/</span>
+              <span>Raghav Wedding Planner</span><span class="sep">/</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Width Book Demo Banner -->
+  <section class="demo-full">
+    <div class="demo-inner reveal">
+      <div>
+        <h3>Start a Conversation</h3>
+        <p>Message us directly on WhatsApp to discuss your website, Google ranking, or custom software idea.</p>
+      </div>
+      <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20want%20to%20start%20a%20project." target="_blank" rel="noopener" class="demo-btn">
+        <i class="fa-brands fa-whatsapp"></i> START WHATSAPP CHAT &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="reveal">
+        <div class="footer-brand">
+          <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW">
+          <span>NARROW</span>
+        </div>
+        <div class="footer-tagline">WEB • SEO • GROWTH</div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/_._narrow_._?knvt=YWx3MDFzeGN0cmZh" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://youtube.com/@narrowofficialsaharsa?si=rZHvPEaOosam5jNM" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.linkedin.com/in/narrow-technology-b99a42366?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col reveal">
+        <h5>Pages</h5>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="clients.html">Clients</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col reveal">
+        <h5>Contact</h5>
+        <p><i class="fa-solid fa-envelope" style="color:#fbbf24; margin-right:6px;"></i> narrowgroupofficial@gmail.com</p>
+        <p><i class="fa-solid fa-user" style="color:#fbbf24; margin-right:6px;"></i> Abhinav Mishra: +91 8252820115</p>
+        <a href="https://wa.me/918252820115" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366; margin-right:6px;"></i> WhatsApp: +91 8252820115</a>
+      </div>
+    </div>
+    <div class="copy">&copy; 2026 NARROW. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    reveals.forEach((el) => io.observe(el));
+  </script>
 </body>
 </html>
