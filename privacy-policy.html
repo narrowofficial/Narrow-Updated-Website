@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | NARROW</title>
+  <link rel="canonical" href="https://narrowofficial.com/privacy-policy.html" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #050505; color: #f8fafc; line-height: 1.65; overflow-x: hidden; }
+
+    /* Sticky Header Group */
+    .sticky-header { position: sticky; top: 0; z-index: 1000; width: 100%; }
+    .topbar {
+      background: rgba(5, 5, 5, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800; letter-spacing: 2px; font-size: 17px;
+    }
+    .brand img { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; }
+    .book-btn {
+      background: #fbbf24; color: #050505;
+      text-decoration: none; font-weight: 700; font-size: 13px;
+      padding: 9px 18px; border-radius: 999px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .book-btn:hover { background: #f59e0b; transform: scale(1.03); }
+
+    /* Running Headline Ticker */
+    .ticker-wrap {
+      background: #0b0b0b;
+      border-top: 1px solid rgba(251, 191, 36, 0.22);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+      overflow: hidden; white-space: nowrap;
+      padding: 8px 0; font-size: 12px; font-weight: 600;
+      color: #f8fafc; letter-spacing: 0.4px;
+    }
+    .ticker-track { display: inline-block; animation: marquee 22s linear infinite; }
+    .ticker-track span { margin: 0 18px; }
+    .ticker-track .dot { color: #fbbf24; margin: 0 4px; }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* Scroll-Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 0 32px;
+      border-bottom: 2px solid #fbbf24;
+      background: radial-gradient(circle at top left, rgba(251, 191, 36, 0.08), transparent 60%);
+    }
+    .breadcrumb {
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: #fbbf24; margin-bottom: 12px;
+    }
+    .breadcrumb a { color: #fbbf24; text-decoration: none; opacity: 0.85; }
+    .breadcrumb a:hover { opacity: 1; text-decoration: underline; }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 7vw, 52px);
+      font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 12px;
+    }
+    .hero p { color: #cbd5e1; font-size: 15px; max-width: 680px; margin-bottom: 18px; }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 18px;
+      font-size: 13.5px; font-weight: 600; color: #f8fafc;
+    }
+    .hero-badges span i { color: #fbbf24; margin-right: 6px; }
+
+    /* Line-Divided Policy Body (No Rectangles, No Card Backgrounds) */
+    .policy-section { padding: 12px 0 46px; }
+    .policy-lines { border-top: 1px solid rgba(255, 255, 255, 0.16); }
+
+    .policy-item {
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .policy-item h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      color: #fbbf24;
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+    .policy-item p {
+      color: #cbd5e1;
+      font-size: 14.5px;
+      margin-bottom: 10px;
+      max-width: 780px;
+    }
+    .policy-item p:last-child { margin-bottom: 0; }
+
+    .policy-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .policy-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #f8fafc;
+      font-size: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+    .policy-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .policy-list li i {
+      color: #22c55e;
+      margin-top: 4px;
+      text-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+    }
+
+    .highlight-quote {
+      border-left: 2px solid #fbbf24;
+      padding-left: 16px;
+      margin: 12px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 24px;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    /* Full-Width Line-Divided CTA */
+    .demo-full {
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 36px 20px;
+    }
+    .demo-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .demo-inner h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: #fff; margin-bottom: 6px; }
+    .demo-inner p { color: #cbd5e1; font-size: 14px; max-width: 540px; }
+    .demo-btn {
+      background: #25D366; color: #050505;
+      padding: 13px 26px; border-radius: 8px;
+      text-decoration: none; font-weight: 800; font-size: 13px;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+
+    /* Footer */
+    footer { background: #050505; padding: 40px 20px 28px; }
+    .footer-inner {
+      max-width: 960px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .footer-brand img { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(251, 191, 36, 0.4); object-fit: contain; }
+    .footer-brand span { font-family: 'Space Grotesk', sans-serif; font-weight: 800; letter-spacing: 2px; font-size: 18px; }
+    .footer-tagline { color: #fbbf24; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+    .social-row { display: flex; align-items: center; gap: 12px; }
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 16px;
+    }
+    .social-btn:hover { border-color: #fbbf24; color: #fbbf24; }
+    .footer-col h5 { color: #fbbf24; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+    .footer-col a, .footer-col p { display: block; color: #cbd5e1; text-decoration: none; font-size: 13.5px; margin-bottom: 8px; }
+    .footer-col a:hover { color: #fbbf24; }
+    .copy { text-align: center; color: #64748b; font-size: 12px; margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .ticker-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar + Ticker -->
+  <div class="sticky-header">
+    <header class="topbar">
+      <a href="index.html" class="brand">
+        <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW Logo">
+        NARROW
+      </a>
+      <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20have%20a%20privacy%20inquiry." target="_blank" rel="noopener" class="book-btn">Book Now</a>
+    </header>
+
+    <div class="ticker-wrap">
+      <div class="ticker-track">
+        <span>NARROW Privacy Policy</span><span class="dot">•</span>
+        <span>Official team-only data access</span><span class="dot">•</span>
+        <span>Late Service But Good Service — Best in Saharsa</span><span class="dot">•</span>
+        <span>NARROW Privacy Policy</span><span class="dot">•</span>
+        <span>Official team-only data access</span><span class="dot">•</span>
+        <span>Late Service But Good Service — Best in Saharsa</span><span class="dot">•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb reveal"><a href="index.html">HOME</a> / PRIVACY POLICY</div>
+      <h1 class="reveal">Privacy Policy</h1>
+      <p class="reveal">Last updated: December 2026. This policy explains how NARROW protects your inquiries, leads, project assets, and brand records across Saharsa, Madhepura, Purnia, and Supaul.</p>
+      <div class="hero-badges reveal">
+        <span><i class="fa-solid fa-lock"></i> Team-Only Data Access</span>
+        <span><i class="fa-solid fa-award"></i> Craft Over Rush</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Line-Divided Policy Sections -->
+  <section class="policy-section">
+    <div class="container">
+      <div class="policy-lines">
+
+        <article class="policy-item reveal">
+          <h2>1. Strict Team-Only Data Access</h2>
+          <p>All data submitted on the NARROW website—including lead names, phone numbers, selected services, project briefs, and inquiry timestamps—can be viewed and managed <strong>only by NARROW's official team members</strong>.</p>
+          <ul class="policy-list">
+            <li><i class="fa-regular fa-circle-check"></i> No third-party marketer, broker, or unauthorized external visitor is granted access to client records.</li>
+            <li><i class="fa-regular fa-circle-check"></i> Administrative workflows are restricted to authorized founders and designated executives.</li>
+            <li><i class="fa-regular fa-circle-check"></i> Client contact details are never sold, rented, or publicly listed for lead scraping.</li>
+          </ul>
+        </article>
+
+        <article class="policy-item reveal">
+          <h2>2. Our Craft Philosophy: Slowest to Rush, Finest to Deliver</h2>
+          <div class="highlight-quote">"NARROW's work takes the longest in Saharsa—and comes out the finest."</div>
+          <p>We do not treat websites, Google SEO, digital menus, software designs, or NFC systems as disposable templates. Every build goes through manual visual tuning, mobile-first checks, and direct founder review.</p>
+          <p>Because precision takes real hours, timelines may occasionally run later than mass-produced agencies—reflecting our standard of <strong>Late Service But Good Service</strong>.</p>
+        </article>
+
+        <article class="policy-item reveal">
+          <h2>3. Why Businesses Build With NARROW</h2>
+          <p>Without NARROW, no local business can truly take shape the right way in today's search-first market. A shopfront alone is no longer enough when customers compare credibility, speed, and map visibility before they ever step outside.</p>
+          <p>We combine local market instinct with clean engineering so businesses in Saharsa and neighboring districts can compete like established brands.</p>
+        </article>
+
+        <article class="policy-item reveal">
+          <h2>4. Information We Collect &amp; How It Is Used</h2>
+          <ul class="policy-list">
+            <li><i class="fa-regular fa-circle-check"></i> <strong>Inquiry Details:</strong> Name, WhatsApp/phone number, chosen service, and submission time from demo forms or direct chats.</li>
+            <li><i class="fa-regular fa-circle-check"></i> <strong>Project Materials:</strong> Logos, photos, menus, catalogs, and SEO notes shared voluntarily for active builds.</li>
+            <li><i class="fa-regular fa-circle-check"></i> <strong>Operational Use:</strong> Quoting estimates, scheduling consultations, delivering requested demos, and maintaining support.</li>
+          </ul>
+        </article>
+
+        <article class="policy-item reveal">
+          <h2>5. Storage, Security &amp; Retention</h2>
+          <p>Inquiry records may be stored in configured cloud database infrastructure (such as Firebase Realtime Database) and communication channels used by our team. While we apply practical access controls, no internet transmission or storage system can guarantee 100% immunity from every technical risk.</p>
+          <p>Data is retained only as long as needed for active client work, support obligations, or legitimate business records.</p>
+        </article>
+
+        <article class="policy-item reveal">
+          <h2>6. Cookies, Media &amp; External Links</h2>
+          <p>Our pages may load embedded fonts, icons, videos, and links to third-party platforms (WhatsApp, Instagram, YouTube, LinkedIn, Google Maps, or client domains). Those external services operate under their own privacy policies once you leave NARROW.</p>
+        </article>
+
+        <article class="policy-item reveal">
+          <h2>7. Your Rights &amp; Deletion Requests</h2>
+          <p>You can request updates, corrections, or removal of your inquiry details at any time by contacting our founders directly via email or WhatsApp.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Width Line-Divided CTA -->
+  <section class="demo-full">
+    <div class="demo-inner reveal">
+      <div>
+        <h3>Questions About Your Data?</h3>
+        <p>Message NARROW directly on WhatsApp or email us for privacy, removal, or project-confidentiality requests.</p>
+      </div>
+      <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20have%20a%20question%20about%20the%20Privacy%20Policy." target="_blank" rel="noopener" class="demo-btn">
+        <i class="fa-brands fa-whatsapp"></i> CONTACT ON WHATSAPP &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="reveal">
+        <div class="footer-brand">
+          <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW">
+          <span>NARROW</span>
+        </div>
+        <div class="footer-tagline">WEB • SEO • GROWTH</div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/_._narrow_._?knvt=YWx3MDFzeGN0cmZh" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://youtube.com/@narrowofficialsaharsa?si=rZHvPEaOosam5jNM" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.linkedin.com/in/narrow-technology-b99a42366?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col reveal">
+        <h5>Pages</h5>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="clients.html">Clients</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </div>
+      <div class="footer-col reveal">
+        <h5>Contact</h5>
+        <p><i class="fa-solid fa-envelope" style="color:#fbbf24; margin-right:6px;"></i> narrowgroupofficial@gmail.com</p>
+        <p><i class="fa-solid fa-user" style="color:#fbbf24; margin-right:6px;"></i> Abhinav Mishra: +91 8252820115</p>
+        <a href="https://wa.me/918252820115" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366; margin-right:6px;"></i> WhatsApp: +91 8252820115</a>
+      </div>
+    </div>
+    <div class="copy">&copy; 2026 NARROW. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    reveals.forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
