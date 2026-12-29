@@ -5,85 +5,483 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Services | NARROW</title>
   <link rel="canonical" href="https://narrowofficial.com/services.html" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans',sans-serif; }
-    body { background:#050505; color:#f8fafc; line-height:1.6; }
-    .topbar { position:sticky; top:0; background:rgba(0,0,0,0.92); border-bottom:1px solid rgba(255,255,255,0.14); padding:14px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; z-index:100; }
-    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; font-family:'Space Grotesk',sans-serif; font-weight:800; letter-spacing:2px; font-size:16px; }
-    .brand img { width:34px; height:34px; object-fit:contain; border-radius:6px; }
-    .nav { display:flex; gap:14px; flex-wrap:wrap; }
-    .nav a { color:#cbd5e1; text-decoration:none; font-size:13px; font-weight:600; }
-    .nav a:hover, .nav a.active { color:#fbbf24; }
-    .container { max-width:960px; margin:0 auto; padding:42px 20px 60px; }
-    h1 { font-family:'Cormorant Garamond',serif; font-size:40px; color:#fbbf24; margin-bottom:8px; }
-    .sub { color:#cbd5e1; font-size:14px; margin-bottom:26px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
-    .card { background:#0e0e0e; border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:22px; }
-    .card i { font-size:22px; color:#fbbf24; margin-bottom:12px; display:block; }
-    .card h3 { font-family:'Space Grotesk',sans-serif; font-size:17px; margin-bottom:8px; color:#fff; }
-    .card p { font-size:13px; color:#cbd5e1; margin-bottom:14px; }
-    .btn { display:inline-flex; align-items:center; gap:6px; background:#25D366; color:#000; padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:800; font-size:12px; }
-    footer { border-top:1px solid rgba(255,255,255,0.14); padding:24px 20px; text-align:center; color:#94a3b8; font-size:12px; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #050505; color: #f8fafc; line-height: 1.6; overflow-x: hidden; }
+
+    /* Sticky Header Group */
+    .sticky-header { position: sticky; top: 0; z-index: 1000; width: 100%; }
+    .topbar {
+      background: rgba(5, 5, 5, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800; letter-spacing: 2px; font-size: 17px;
+    }
+    .brand img { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; }
+    .book-btn {
+      background: #fbbf24; color: #050505;
+      text-decoration: none; font-weight: 700; font-size: 13px;
+      padding: 9px 18px; border-radius: 999px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .book-btn:hover { background: #f59e0b; transform: scale(1.03); }
+
+    /* Running Headline Ticker */
+    .ticker-wrap {
+      background: #0b0b0b;
+      border-top: 1px solid rgba(251, 191, 36, 0.22);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+      overflow: hidden; white-space: nowrap;
+      padding: 8px 0; font-size: 12px; font-weight: 600;
+      color: #f8fafc; letter-spacing: 0.4px;
+    }
+    .ticker-track { display: inline-block; animation: marquee 20s linear infinite; }
+    .ticker-track span { margin: 0 18px; }
+    .ticker-track .dot { color: #fbbf24; margin: 0 4px; }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* Scroll-Reveal Text & Element Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 0 32px;
+      border-bottom: 2px solid #fbbf24;
+      background: radial-gradient(circle at top left, rgba(251, 191, 36, 0.08), transparent 60%);
+    }
+    .breadcrumb {
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: #fbbf24; margin-bottom: 12px;
+    }
+    .breadcrumb a { color: #fbbf24; text-decoration: none; opacity: 0.85; }
+    .breadcrumb a:hover { opacity: 1; text-decoration: underline; }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 7vw, 52px);
+      font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 12px;
+    }
+    .hero p { color: #cbd5e1; font-size: 15px; max-width: 640px; margin-bottom: 18px; }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 18px;
+      font-size: 13.5px; font-weight: 600; color: #f8fafc;
+    }
+    .hero-badges span i { color: #fbbf24; margin-right: 6px; }
+
+    /* Sections */
+    .section { padding: 38px 0; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 18px; gap: 10px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 700; color: #fbbf24; line-height: 1.15;
+    }
+    .back-link { color: #e2e8f0; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .back-link:hover { color: #fbbf24; }
+
+    /* Clean Glowing Green Ticks */
+    .tick-list {
+      list-style: none;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 28px;
+    }
+    .tick-list li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 14.5px; font-weight: 600; color: #f8fafc;
+    }
+    .tick-list li i {
+      color: #22c55e; font-size: 18px; flex-shrink: 0;
+      text-shadow: 0 0 10px rgba(34, 197, 94, 0.85), 0 0 20px rgba(34, 197, 94, 0.55);
+    }
+
+    /* Rotating Border-Only Shine */
+    @property --shine-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+    @keyframes shineSpin { to { --shine-angle: 360deg; } }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      position: relative;
+      background: #0e0e0e;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      z-index: 0;
+      transition: transform 0.25s;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--shine-angle),
+        rgba(255, 255, 255, 0.12) 0deg,
+        rgba(255, 255, 255, 0.12) 265deg,
+        #fbbf24 305deg,
+        #fef08a 330deg,
+        #fbbf24 350deg,
+        rgba(255, 255, 255, 0.12) 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      animation: shineSpin 4.5s linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card:hover::before { animation-duration: 2.2s; }
+
+    .card-top {
+      height: 76px;
+      background: linear-gradient(135deg, #1a1506 0%, #0d0d0d 100%);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+      padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-badge {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #fbbf24; color: #050505;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+    }
+    .card-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase;
+      color: rgba(251, 191, 36, 0.75); font-weight: 700;
+    }
+    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #fff; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 18px; }
+    .enquire-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #fbbf24; text-decoration: none;
+      font-weight: 700; font-size: 13px;
+      width: fit-content;
+      transition: gap 0.2s, color 0.2s;
+    }
+    .enquire-link:hover { color: #fef08a; gap: 10px; }
+
+    /* Dark Glow Highlights Band */
+    .stand-section {
+      background: radial-gradient(circle at top left, rgba(251, 191, 36, 0.1), transparent 60%), #080808;
+      border-top: 2px solid #fbbf24;
+      color: #f8fafc;
+      padding: 40px 0 6px;
+    }
+    .stand-section .section-title { text-align: center; margin-bottom: 16px; }
+    .stand-list { width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+    .stand-item {
+      padding: 22px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: 960px; margin: 0 auto;
+    }
+    .stand-item-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .stand-item i { color: #fbbf24; font-size: 19px; }
+    .stand-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #fff; }
+    .stand-item p { font-size: 14px; color: #cbd5e1; }
+
+    /* Full-Width Book Demo Banner */
+    .demo-full {
+      width: 100%;
+      background: #0e0e0e;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 36px 20px;
+    }
+    .demo-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .demo-inner h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: #fff; margin-bottom: 6px; }
+    .demo-inner p { color: #cbd5e1; font-size: 14px; max-width: 540px; }
+    .demo-btn {
+      background: #25D366; color: #050505;
+      padding: 13px 26px; border-radius: 8px;
+      text-decoration: none; font-weight: 800; font-size: 13px;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+
+    /* Footer */
+    footer { background: #050505; padding: 40px 20px 28px; }
+    .footer-inner {
+      max-width: 960px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .footer-brand img { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(251, 191, 36, 0.4); object-fit: contain; }
+    .footer-brand span { font-family: 'Space Grotesk', sans-serif; font-weight: 800; letter-spacing: 2px; font-size: 18px; }
+    .footer-tagline { color: #fbbf24; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+    .social-row { display: flex; align-items: center; gap: 12px; }
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #111; border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 16px;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .social-btn:hover { border-color: #fbbf24; color: #fbbf24; transform: translateY(-2px); }
+    .footer-col h5 { color: #fbbf24; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+    .footer-col a, .footer-col p { display: block; color: #cbd5e1; text-decoration: none; font-size: 13.5px; margin-bottom: 8px; }
+    .footer-col a:hover { color: #fbbf24; }
+    .copy { text-align: center; color: #64748b; font-size: 12px; margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .card::before, .ticker-track { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a href="index.html" class="brand"><img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW"> NARROW</a>
-    <nav class="nav">
-      <a href="index.html">Home</a>
-      <a href="about.html">About Us</a>
-      <a href="services.html" class="active">Services</a>
-      <a href="clients.html">Clients</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
 
-  <main class="container">
-    <h1>Our Services</h1>
-    <p class="sub">Complete digital growth solutions built for speed, leads, and local visibility.</p>
+  <!-- Sticky Navbar + Headline Banner -->
+  <div class="sticky-header">
+    <header class="topbar">
+      <a href="index.html" class="brand">
+        <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW Logo">
+        NARROW
+      </a>
+      <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20want%20to%20book%20a%20consultation." target="_blank" class="book-btn">Book Now</a>
+    </header>
 
-    <div class="grid">
-      <div class="card">
-        <i class="fa-solid fa-bullhorn"></i>
-        <h3>Social Media Marketing</h3>
-        <p>Instagram &amp; Facebook page handling, creative designs, and targeted lead generation ads.</p>
-        <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20am%20interested%20in%20Social%20Media%20Marketing." target="_blank" class="btn"><i class="fa-brands fa-whatsapp"></i> Enquire</a>
-      </div>
-      <div class="card">
-        <i class="fa-solid fa-magnifying-glass-chart"></i>
-        <h3>Google SEO</h3>
-        <p>Google Business Profile optimization, local keywords, and higher visibility on Google Maps.</p>
-        <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20am%20interested%20in%20Google%20SEO." target="_blank" class="btn"><i class="fa-brands fa-whatsapp"></i> Enquire</a>
-      </div>
-      <div class="card">
-        <i class="fa-solid fa-laptop-code"></i>
-        <h3>Website Design</h3>
-        <p>Custom-coded, mobile-first, lightning-fast websites designed to convert visitors into leads.</p>
-        <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20am%20interested%20in%20Website%20Design." target="_blank" class="btn"><i class="fa-brands fa-whatsapp"></i> Enquire</a>
-      </div>
-      <div class="card">
-        <i class="fa-solid fa-utensils"></i>
-        <h3>Digital Menu</h3>
-        <p>Interactive QR menus for cafes and restaurants with instant WhatsApp ordering.</p>
-        <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20am%20interested%20in%20Digital%20Menu." target="_blank" class="btn"><i class="fa-brands fa-whatsapp"></i> Enquire</a>
-      </div>
-      <div class="card">
-        <i class="fa-solid fa-qrcode"></i>
-        <h3>AI Review QR</h3>
-        <p>Smart QR review portals that help customers post 5-star keyword-rich Google reviews fast.</p>
-        <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20am%20interested%20in%20AI%20Review%20QR." target="_blank" class="btn"><i class="fa-brands fa-whatsapp"></i> Enquire</a>
-      </div>
-      <div class="card">
-        <i class="fa-solid fa-wifi"></i>
-        <h3>NFC Cards</h3>
-        <p>Tap-to-share smart NFC cards for instant Google reviews, websites, and business contacts.</p>
-        <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20am%20interested%20in%20NFC%20Cards." target="_blank" class="btn"><i class="fa-brands fa-whatsapp"></i> Enquire</a>
+    <div class="ticker-wrap">
+      <div class="ticker-track">
+        <span>Book consult timings 24 × 7</span><span class="dot">•</span>
+        <span>Saharsa's Best Digital Marketing Agency</span><span class="dot">•</span>
+        <span>Websites, SEO, QR Menus, NFC Cards &amp; Software Ideas by NARROW</span><span class="dot">•</span>
+        <span>Book consult timings 24 × 7</span><span class="dot">•</span>
+        <span>Saharsa's Best Digital Marketing Agency</span><span class="dot">•</span>
+        <span>Websites, SEO, QR Menus, NFC Cards &amp; Software Ideas by NARROW</span><span class="dot">•</span>
       </div>
     </div>
-  </main>
+  </div>
 
-  <footer>&copy; 2026 NARROW. All rights reserved.</footer>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb reveal"><a href="index.html">HOME</a> / SERVICES</div>
+      <h1 class="reveal">Our Services</h1>
+      <p class="reveal">Complete digital growth solutions built for speed, leads, and local visibility across Saharsa and Bihar.</p>
+      <div class="hero-badges reveal">
+        <span><i class="fa-solid fa-check"></i> Free Consultation</span>
+        <span><i class="fa-solid fa-check"></i> 24 × 7 Support</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">What We Offer</h2>
+        <a href="index.html" class="back-link">&larr; Back</a>
+      </div>
+
+      <ul class="tick-list reveal">
+        <li><i class="fa-regular fa-circle-check"></i> <span>Best Digital Marketing</span></li>
+        <li><i class="fa-regular fa-circle-check"></i> <span>24 × 7 Consultation</span></li>
+        <li><i class="fa-regular fa-circle-check"></i> <span>1 Year Service &amp; Support</span></li>
+        <li><i class="fa-regular fa-circle-check"></i> <span>Direct WhatsApp Leads</span></li>
+      </ul>
+
+      <div class="grid">
+        <div class="card reveal">
+          <div class="card-top"><div class="card-badge"><i class="fa-solid fa-bullhorn"></i></div><span class="card-tag">Growth</span></div>
+          <div class="card-body">
+            <div>
+              <h3 class="reveal">Social Media Marketing</h3>
+              <p class="reveal">Instagram &amp; Facebook page handling, creative designs, and targeted lead generation ads.</p>
+            </div>
+            <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20am%20interested%20in%20Social%20Media%20Marketing." target="_blank" rel="noopener" class="enquire-link">Enquire &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-top"><div class="card-badge"><i class="fa-solid fa-magnifying-glass-chart"></i></div><span class="card-tag">Visibility</span></div>
+          <div class="card-body">
+            <div>
+              <h3 class="reveal">Google SEO</h3>
+              <p class="reveal">Google Business Profile optimization, local keywords, and higher visibility on Google Maps.</p>
+            </div>
+            <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20am%20interested%20in%20Google%20SEO." target="_blank" rel="noopener" class="enquire-link">Enquire &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-top"><div class="card-badge"><i class="fa-solid fa-laptop-code"></i></div><span class="card-tag">Web Tech</span></div>
+          <div class="card-body">
+            <div>
+              <h3 class="reveal">Website Design</h3>
+              <p class="reveal">Custom-coded, mobile-first, lightning-fast websites designed to convert visitors into leads.</p>
+            </div>
+            <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20am%20interested%20in%20Website%20Design." target="_blank" rel="noopener" class="enquire-link">Enquire &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-top"><div class="card-badge"><i class="fa-solid fa-utensils"></i></div><span class="card-tag">Hospitality</span></div>
+          <div class="card-body">
+            <div>
+              <h3 class="reveal">Digital Menu</h3>
+              <p class="reveal">Interactive QR menus for cafes and restaurants with instant WhatsApp ordering.</p>
+            </div>
+            <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20am%20interested%20in%20Digital%20Menu." target="_blank" rel="noopener" class="enquire-link">Enquire &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-top"><div class="card-badge"><i class="fa-solid fa-qrcode"></i></div><span class="card-tag">Reviews</span></div>
+          <div class="card-body">
+            <div>
+              <h3 class="reveal">AI Review QR</h3>
+              <p class="reveal">Smart QR review portals that help customers post 5-star keyword-rich Google reviews fast.</p>
+            </div>
+            <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20am%20interested%20in%20AI%20Review%20QR." target="_blank" rel="noopener" class="enquire-link">Enquire &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-top"><div class="card-badge"><i class="fa-solid fa-wifi"></i></div><span class="card-tag">Smart Card</span></div>
+          <div class="card-body">
+            <div>
+              <h3 class="reveal">NFC Cards</h3>
+              <p class="reveal">Tap-to-share smart NFC cards for instant Google reviews, websites, and business contacts.</p>
+            </div>
+            <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20am%20interested%20in%20NFC%20Cards." target="_blank" rel="noopener" class="enquire-link">Enquire &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-top"><div class="card-badge"><i class="fa-solid fa-compass-drafting"></i></div><span class="card-tag">Product UI</span></div>
+          <div class="card-body">
+            <div>
+              <h3 class="reveal">Software Designs &amp; Ideas</h3>
+              <p class="reveal">UI/UX wireframes, app-style dashboards, loyalty flows, and practical MVP concepts for startups.</p>
+            </div>
+            <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20am%20interested%20in%20Software%20Designs%20and%20Ideas." target="_blank" rel="noopener" class="enquire-link">Enquire &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Headline Just Above Highlights -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>Built for Saharsa &amp; Bihar businesses</span><span class="dot">•</span>
+      <span>Direct founder consultation &amp; transparent plans</span><span class="dot">•</span>
+      <span>1 year service &amp; support included</span><span class="dot">•</span>
+      <span>Built for Saharsa &amp; Bihar businesses</span><span class="dot">•</span>
+      <span>Direct founder consultation &amp; transparent plans</span><span class="dot">•</span>
+      <span>1 year service &amp; support included</span><span class="dot">•</span>
+    </div>
+  </div>
+
+  <!-- Dark Glow Highlights -->
+  <section class="stand-section">
+    <h2 class="section-title reveal">Why Choose NARROW Services</h2>
+    <div class="stand-list">
+      <div class="stand-item reveal">
+        <div class="stand-item-head"><i class="fa-solid fa-rocket"></i><h4>Conversion-Focused Execution</h4></div>
+        <p>Every service is designed around real inquiries, WhatsApp calls, and local Google Maps rankings—not vanity metrics.</p>
+      </div>
+      <div class="stand-item reveal">
+        <div class="stand-item-head"><i class="fa-solid fa-shield-halved"></i><h4>Ongoing Founder Support</h4></div>
+        <p>Get direct help from Abhinav Mishra and Riyansh Rajput for updates, campaigns, and growth planning.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Width Book Demo Banner -->
+  <section class="demo-full">
+    <div class="demo-inner reveal">
+      <div>
+        <h3>Book Demo</h3>
+        <p>Not sure which package fits? Request a quick live demo and get a clear roadmap for your business.</p>
+      </div>
+      <a href="https://wa.me/918252820115?text=Hi%20NARROW%2C%20I%20want%20to%20request%20a%20live%20demo." target="_blank" rel="noopener" class="demo-btn">
+        REQUEST DEMO &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="reveal">
+        <div class="footer-brand">
+          <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW">
+          <span>NARROW</span>
+        </div>
+        <div class="footer-tagline">WEB • SEO • GROWTH</div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/_._narrow_._?knvt=YWx3MDFzeGN0cmZh" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://youtube.com/@narrowofficialsaharsa?si=rZHvPEaOosam5jNM" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.linkedin.com/in/narrow-technology-b99a42366?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col reveal">
+        <h5>Pages</h5>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="clients.html">Clients</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col reveal">
+        <h5>Contact</h5>
+        <p><i class="fa-solid fa-envelope" style="color:#fbbf24; margin-right:6px;"></i> narrowgroupofficial@gmail.com</p>
+        <p><i class="fa-solid fa-user" style="color:#fbbf24; margin-right:6px;"></i> Abhinav Mishra: +91 8252820115</p>
+        <a href="https://wa.me/918252820115" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366; margin-right:6px;"></i> WhatsApp: +91 8252820115</a>
+      </div>
+    </div>
+    <div class="copy">&copy; 2026 NARROW. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    reveals.forEach((el) => io.observe(el));
+  </script>
 </body>
 </html>
+
