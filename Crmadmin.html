@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NARROW Admin Portal | Best Digital Marketing Agency</title>
+  <meta name="description" content="NARROW — Best Digital Marketing Agency Restaurant CRM Admin Portal." />
+  <meta name="theme-color" content="#facc15" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="NARROW Admin" />
+  <link rel="icon" type="image/png" href="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" />
+  <link rel="apple-touch-icon" href="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" />
+  <link id="manifestLink" rel="manifest" href="./Admin-manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050505;
+      --card: #0c0c0f;
+      --input: #141418;
+      --yellow: #facc15;
+      --white: #ffffff;
+      --muted: #b5b5c0;
+      --line: rgba(255, 255, 255, 0.14);
+      --line-y: rgba(250, 204, 21, 0.55);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.16), transparent 36%),
+        var(--bg);
+      color: var(--white);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(5, 5, 5, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line-y);
+    }
+    .book-pill {
+      background: var(--yellow);
+      color: #050505;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ticker {
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--line-y);
+      background: linear-gradient(90deg, #090804 0%, #171203 50%, #090804 100%);
+      padding: 8px 0;
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 32px;
+      animation: tickerMove 22s linear infinite;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ticker-track .dot { color: var(--yellow); margin-left: 32px; }
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .emboss-text {
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.18),
+        0 4px 14px rgba(250, 204, 21, 0.25),
+        0 10px 24px rgba(0, 0, 0, 0.9);
+      animation: popEmboss 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes popEmboss {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-2px) scale(1.015); }
+    }
+
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+      background: var(--yellow);
+      color: #050505;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.28);
+    }
+    .btn-shine::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+      animation: shineSweep 2.6s ease-in-out infinite;
+    }
+    @keyframes shineSweep {
+      0% { left: -120%; }
+      55% { left: 140%; }
+      100% { left: 140%; }
+    }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 22px 16px 46px; }
+
+    .login-card {
+      max-width: 460px;
+      margin: 12px auto 34px;
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.08) 0%, var(--card) 26%);
+      border: 1px solid var(--line-y);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-card::before {
+      content: "NARROW";
+      position: absolute;
+      inset: 52% auto auto 50%;
+      transform: translate(-50%, -50%);
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 4.5rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.035);
+      pointer-events: none;
+      letter-spacing: 0.14em;
+    }
+    .login-logo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--line-y);
+      margin: 0 auto 12px;
+      display: block;
+    }
+    .eyebrow { color: var(--yellow); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
+    .login-card h1 {
+      margin: 6px 0 8px;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .login-sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 22px; line-height: 1.5; }
+
+    .field { text-align: left; margin-bottom: 16px; }
+    label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--white); margin-bottom: 7px; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #2b2b34;
+      background: var(--input);
+      color: var(--white);
+      font-size: 0.95rem;
+      outline: none;
+      color-scheme: dark;
+    }
+    input:focus, textarea:focus { border-color: var(--yellow); }
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .err { color: #f87171; font-size: 0.86rem; font-weight: 700; margin-top: 10px; min-height: 20px; }
+    .back-user { display: inline-block; margin-top: 16px; color: var(--muted); text-decoration: none; font-size: 0.88rem; }
+
+    .top-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--line-y);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .stat-num { font-size: 1.7rem; font-weight: 800; color: var(--yellow); }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-family: "Cinzel", Georgia, serif;
+      color: var(--yellow);
+      font-size: 1.25rem;
+    }
+
+    .trigger-marquee {
+      overflow: hidden;
+      border-top: 1px solid var(--line-y);
+      border-bottom: 1px solid var(--line-y);
+      padding: 12px 0;
+      margin-top: 8px;
+    }
+    .trigger-track {
+      display: flex;
+      width: max-content;
+      gap: 14px;
+      animation: triggerLTR 20s linear infinite;
+    }
+    .trigger-marquee:hover .trigger-track { animation-play-state: paused; }
+    @keyframes triggerLTR {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+    .trigger-chip {
+      background: #121216;
+      border: 1px solid var(--line-y);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .trigger-chip span { color: var(--yellow); margin-right: 6px; }
+
+    .upload-box {
+      border: 1.5px dashed var(--line-y);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: #101014;
+      cursor: pointer;
+    }
+    .upload-preview {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 12px;
+      margin-top: 12px;
+      object-fit: contain;
+    }
+
+    .cust-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .cust-row:last-child { border-bottom: 0; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--yellow);
+      border: 1px solid var(--line-y);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .status { color: var(--yellow); font-weight: 700; font-size: 0.88rem; margin-top: 10px; min-height: 20px; }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .brand-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .brand-head img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--line-y); }
+    .brand-name { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.14em; }
+    .brand-sub { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.18em; color: var(--yellow); }
+    .socials { display: flex; gap: 12px; margin: 16px 0 24px; }
+    .social-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      display: grid; place-items: center; color: var(--white); text-decoration: none;
+    }
+    .social-btn svg { width: 19px; height: 19px; fill: currentColor; }
+    .f-group { margin-bottom: 22px; }
+    .f-group h4 { margin: 0 0 10px; font-size: 0.76rem; letter-spacing: 0.16em; color: var(--yellow); text-transform: uppercase; }
+    .f-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .f-list a, .f-list li { color: var(--white); text-decoration: none; font-size: 0.94rem; }
+    .footer-bottom {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.82);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--line-y);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .modal-card h3 { margin: 0 0 8px; color: var(--yellow); font-family: "Cinzel", Georgia, serif; }
+    .modal-card ol { margin: 0 0 16px; padding-left: 18px; color: var(--white); font-size: 0.9rem; line-height: 1.6; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://narrowofficial.com/" target="_blank" rel="noopener">
+        <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW" />
+        <span>NARROW</span>
+      </a>
+      <a class="book-pill" href="https://narrowofficial.com/" target="_blank" rel="noopener">Book Now</a>
+    </div>
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>NARROW — Best Digital Marketing Agency <span class="dot">•</span> Restro CRM Admin Portal <span class="dot">•</span> Birthday &amp; Festival 20% WhatsApp Campaigns</span>
+        <span>NARROW — Best Digital Marketing Agency <span class="dot">•</span> Restro CRM Admin Portal <span class="dot">•</span> Birthday &amp; Festival 20% WhatsApp Campaigns</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ADMIN LOGIN LOCK -->
+    <section class="login-card" id="loginSection">
+      <img class="login-logo" src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW" />
+      <div class="eyebrow">NARROW • BEST DIGITAL MARKETING AGENCY</div>
+      <h1 class="emboss-text">Admin Login</h1>
+      <p class="login-sub">Sign in to view leads, manage customer data, and run 20% WhatsApp campaigns.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="adminId">Admin ID</label>
+          <input id="adminId" type="text" required placeholder="Enter admin ID" />
+        </div>
+        <div class="field">
+          <label for="adminPass">Password</label>
+          <div class="input-wrap">
+            <input id="adminPass" type="password" required placeholder="Enter admin password" />
+            <button class="eye-btn" id="togglePass" type="button">Show</button>
+          </div>
+        </div>
+        <button class="btn-shine" type="submit">Sign In to Admin Website</button>
+      </form>
+      <div class="err" id="loginErr"></div>
+      <a class="back-user" href="./Crmuser.html">← Back to User Website</a>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboardSection" class="hidden">
+      <div class="top-stats">
+        <div class="stat-card">
+          <div class="stat-num emboss-text" id="totalCustomers">0</div>
+          <div class="stat-lbl">Total Customers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num emboss-text" id="msgLimit">0 / 250</div>
+          <div class="stat-lbl">Messages Limit (Today)</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="emboss-text">Add New Customer</h2>
+        <form id="addCustForm">
+          <div class="field">
+            <label for="cName">Customer Name</label>
+            <input id="cName" type="text" required placeholder="Aarav Sharma" />
+          </div>
+          <div class="field">
+            <label for="cPhone">WhatsApp Number (10-digit)</label>
+            <input id="cPhone" type="tel" required pattern="[6-9][0-9]{9}" placeholder="9876543210" />
+          </div>
+          <div class="field">
+            <label for="cDob">Date of Birth</label>
+            <input id="cDob" type="date" required />
+          </div>
+          <button class="btn-shine" type="submit">Add New Customer</button>
+        </form>
+        <div class="status" id="addStatus"></div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2 class="emboss-text" style="margin:0;">Message Triggers</h2>
+          <button class="btn-ghost" id="lockBtn" type="button">Lock Panel</button>
+        </div>
+        <div class="trigger-marquee">
+          <div class="trigger-track">
+            <button class="trigger-chip" data-type="birthday" type="button"><span>🎂</span>Send message for birthday's today</button>
+            <button class="trigger-chip" data-type="festival" type="button"><span>🎉</span>Send message for festival today</button>
+            <button class="trigger-chip" data-type="custom" type="button"><span>✉️</span>Send custom message</button>
+            <button class="trigger-chip" data-type="offers" type="button"><span>🏷️</span>Send message for offers today</button>
+            <button class="trigger-chip" data-type="birthday" type="button"><span>🎂</span>Send message for birthday's today</button>
+            <button class="trigger-chip" data-type="festival" type="button"><span>🎉</span>Send message for festival today</button>
+            <button class="trigger-chip" data-type="custom" type="button"><span>✉️</span>Send custom message</button>
+            <button class="trigger-chip" data-type="offers" type="button"><span>🏷️</span>Send message for offers today</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2 class="emboss-text" style="margin:0;">Customer Data</h2>
+          <label style="margin:0;display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="selectAll" type="checkbox" style="width:16px;height:16px;accent-color:var(--yellow);" />
+            Select All
+          </label>
+        </div>
+        <div id="customerList" class="muted" style="margin-top:10px;">Loading...</div>
+      </div>
+    </section>
+
+    <!-- CAMPAIGN COMPOSER -->
+    <section id="composerSection" class="hidden">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+          <h2 class="emboss-text" id="compTitleHeading" style="margin:0;">Campaign</h2>
+          <button class="btn-ghost" id="backDashBtn" type="button">← Back</button>
+        </div>
+
+        <div class="field">
+          <label for="msgTitle">Title</label>
+          <input id="msgTitle" type="text" placeholder="Enter campaign title" />
+        </div>
+        <div class="field">
+          <label for="msgDesc">Description</label>
+          <textarea id="msgDesc" rows="3" placeholder="Enter message description"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Offer Image (Direct Upload)</label>
+          <label class="upload-box" for="imgFile">
+            <div style="font-weight:700;color:var(--yellow);">Tap to choose offer image from phone</div>
+            <div class="muted">Uploads directly to free image host so it goes with your campaign</div>
+          </label>
+          <input id="imgFile" type="file" accept="image/*" class="hidden" />
+          <img id="imgPreview" class="upload-preview hidden" alt="Offer preview" />
+          <div class="status" id="uploadStatus"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-shine" id="sendAllBtn" type="button" style="flex:1;min-width:210px;">Send message to all customers</button>
+          <button class="btn-ghost" id="sendSelectedBtn" type="button" style="flex:1;min-width:190px;border-radius:12px;padding:13px;">Select &amp; send message</button>
+        </div>
+        <div class="status" id="compStatus"></div>
+        <div id="queueBox"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="brand-head">
+        <img src="https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png" alt="NARROW" />
+        <div>
+          <div class="brand-name emboss-text">NARROW</div>
+          <div class="brand-sub">WEB &bull; SEO &bull; GROWTH</div>
+        </div>
+      </div>
+
+      <div class="socials">
+        <a class="social-btn" href="https://www.instagram.com/_._narrow_._?avpt=YWx3MDFzeGN0cmZh" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Zm5.25-2.6a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg>
+        </a>
+        <a class="social-btn" href="https://youtube.com/@narrowofficialsaharsa?si=RSzckXsd6IhbP3-s" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.2 28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.2V8.8L15.4 12 10 15.2Z"/></svg>
+        </a>
+        <a class="social-btn" href="https://www.linkedin.com/in/narrow-technology-b99a42366?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M6.94 8.5v9.56H3.75V8.5h3.19Zm.21-2.97a1.85 1.85 0 1 1-3.7 0 1.85 1.85 0 0 1 3.7 0Zm13.1 12.53h-3.18v-4.65c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73h-3.18V8.5h3.05v1.31h.04c.42-.81 1.46-1.66 3.01-1.66 3.22 0 3.81 2.12 3.81 4.87v5.04Z"/></svg>
+        </a>
+      </div>
+
+      <div class="f-group">
+        <h4>Pages</h4>
+        <ul class="f-list">
+          <li><a href="https://narrowofficial.com/" target="_blank" rel="noopener">Home</a></li>
+          <li><a href="./Crmuser.html">User Website</a></li>
+          <li><a href="./Crmadmin.html">Admin Website</a></li>
+        </ul>
+      </div>
+
+      <div class="f-group">
+        <h4>Services</h4>
+        <ul class="f-list">
+          <li>Social Media Marketing</li>
+          <li>Google SEO</li>
+          <li>Website Design</li>
+          <li>Digital Menu</li>
+          <li>Software Designing</li>
+          <li>AI Review QR</li>
+          <li>NFC Cards</li>
+        </ul>
+      </div>
+
+      <div class="f-group">
+        <h4>Contact Us</h4>
+        <ul class="f-list">
+          <li><a href="mailto:narrowgroupofficial@gmail.com">narrowgroupofficial@gmail.com</a></li>
+          <li><a href="tel:+918252820115">Abhinav Mishra: +91 8252820115</a></li>
+          <li><a href="https://wa.me/918252820115" target="_blank" rel="noopener">WhatsApp: +91 8252820115</a></li>
+          <li><a href="tel:+919473288589">Riyansh Rajput: +91 9473288589</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 NARROW. All rights reserved.</span>
+        <button class="btn-shine" id="installAdminBtn" type="button" style="width:auto;padding:10px 18px;border-radius:999px;">Install Website</button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="installModal">
+    <div class="modal-card">
+      <h3>Install NARROW Admin</h3>
+      <ol>
+        <li>Agar Instagram/WhatsApp ke andar khula hai, toh upar <strong>⋮</strong> menu se <strong>Open in Chrome / Safari</strong> karo.</li>
+        <li><strong>Android (Chrome):</strong> <strong>⋮</strong> → <strong>Install app</strong> ya <strong>Add to Home screen</strong>.</li>
+        <li><strong>iPhone (Safari):</strong> <strong>Share</strong> → <strong>Add to Home Screen</strong>.</li>
+      </ol>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn-ghost" href="intent://narrowofficial.com/Crmadmin.html#Intent;scheme=https;package=com.android.chrome;end">Open in Chrome</a>
+        <button class="btn-shine" id="closeInstallModal" type="button" style="width:auto;padding:10px 18px;border-radius:999px;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import { getDatabase, ref, set, get, remove, runTransaction } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBcgzGkCjcdcRfh1-8_vx4mN91_arHLzrI",
+      authDomain: "instanav-88ba0.firebaseapp.com",
+      databaseURL: "https://instanav-88ba0-default-rtdb.firebaseio.com",
+      projectId: "instanav-88ba0",
+      storageBucket: "instanav-88ba0.firebasestorage.app",
+      messagingSenderId: "656195896386",
+      appId: "1:656195896386:web:47406260080c6d2c1d19db"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const ADMIN_ID = "restocrmnarrow";
+    const ADMIN_PASS = "abhinav#1A";
+    const AUTH_KEY = "narrow_admin_session";
+    const DAILY_CAP = 250;
+    const IMGBB_API_KEY = "";
+
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const composerSection = document.getElementById("composerSection");
+    const lockBtn = document.getElementById("lockBtn");
+
+    let customers = [];
+    let campaignType = "custom";
+    let uploadedImageUrl = "";
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const todayMD = todayStr.slice(5);
+
+    const adminPass = document.getElementById("adminPass");
+    document.getElementById("togglePass").addEventListener("click", (e) => {
+      const hidden = adminPass.type === "password";
+      adminPass.type = hidden ? "text" : "password";
+      e.target.textContent = hidden ? "Hide" : "Show";
+    });
+
+    // Inline manifest fallback if ./Admin-manifest.json is not yet deployed
+    const manifestLink = document.getElementById("manifestLink");
+    fetch("./Admin-manifest.json", { cache: "no-store" }).then(r => {
+      if (!r.ok) throw new Error("missing");
+    }).catch(() => {
+      const blob = new Blob([JSON.stringify({
+        name: "NARROW Resto CRM Admin",
+        short_name: "NARROW Admin",
+        start_url: "./Crmadmin.html",
+        scope: "./",
+        display: "standalone",
+        background_color: "#000000",
+        theme_color: "#facc15",
+        icons: [
+          { src: "https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
+          { src: "https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
+      })], { type: "application/json" });
+      manifestLink.href = URL.createObjectURL(blob);
+    });
+
+    let deferredPrompt = null;
+    const installAdminBtn = document.getElementById("installAdminBtn");
+    const installModal = document.getElementById("installModal");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    installAdminBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        installModal.classList.remove("hidden");
+      }
+    });
+    document.getElementById("closeInstallModal").addEventListener("click", () => installModal.classList.add("hidden"));
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {
+        const swBlob = new Blob(
+          ["self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));"],
+          { type: "application/javascript" }
+        );
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      });
+    }
+
+    function openDashboard() {
+      loginSection.classList.add("hidden");
+      composerSection.classList.add("hidden");
+      dashboardSection.classList.remove("hidden");
+      loadData();
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("adminId").value.trim();
+      const pass = adminPass.value;
+      if (id === ADMIN_ID && pass === ADMIN_PASS) {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        document.getElementById("loginErr").textContent = "";
+        openDashboard();
+      } else {
+        document.getElementById("loginErr").textContent = "Invalid Admin ID or Password.";
+      }
+    });
+
+    lockBtn.addEventListener("click", () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      dashboardSection.classList.add("hidden");
+      composerSection.classList.add("hidden");
+      loginSection.classList.remove("hidden");
+    });
+
+    async function loadData() {
+      const snap = await get(ref(db, "customers"));
+      customers = Object.values(snap.val() || {});
+      document.getElementById("totalCustomers").textContent = customers.length;
+
+      const qSnap = await get(ref(db, `stats/sent/${todayStr}`));
+      const sent = qSnap.val() || 0;
+      document.getElementById("msgLimit").textContent = `${sent} / ${DAILY_CAP}`;
+
+      renderCustomers();
+    }
+
+    function renderCustomers() {
+      const box = document.getElementById("customerList");
+      if (!customers.length) {
+        box.textContent = "No customers yet.";
+        return;
+      }
+      box.innerHTML = customers.map(c => `
+        <div class="cust-row">
+          <label style="display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;">
+            <input type="checkbox" class="c-check" value="${c.phone}" style="width:17px;height:17px;accent-color:var(--yellow);" />
+            <span><strong>${c.name}</strong> <span class="muted">+${c.phone} • DOB: ${c.dob || "-"}</span></span>
+          </label>
+          <button class="btn-ghost" data-del="${c.phone}" type="button">Delete</button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-del]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          await remove(ref(db, `customers/${btn.dataset.del}`));
+          loadData();
+        });
+      });
+    }
+
+    document.getElementById("selectAll").addEventListener("change", (e) => {
+      document.querySelectorAll(".c-check").forEach(cb => { cb.checked = e.target.checked; });
+    });
+
+    document.getElementById("addCustForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const phone = `91${document.getElementById("cPhone").value.trim()}`;
+      const record = {
+        name: document.getElementById("cName").value.trim(),
+        phone,
+        dob: document.getElementById("cDob").value,
+        optIn: true,
+        discount: "20%",
+        createdAt: new Date().toISOString()
+      };
+      await set(ref(db, `customers/${phone}`), record);
+      document.getElementById("addStatus").textContent = `Saved ${record.name}.`;
+      e.target.reset();
+      loadData();
+    });
+
+    const presets = {
+      birthday: { heading: "Birthday Campaign", title: "Happy Birthday!", desc: "Enjoy 20% OFF today at NARROW Resto." },
+      festival: { heading: "Festival Campaign", title: "Festival 20% Special", desc: "Celebrate today with 20% OFF on all services." },
+      custom: { heading: "Custom Message", title: "NARROW VIP Update", desc: "Special update for our guests." },
+      offers: { heading: "Today's Offers", title: "Get 20% Discount Today", desc: "Valid on all services today." }
+    };
+
+    document.querySelectorAll(".trigger-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        campaignType = chip.dataset.type;
+        const p = presets[campaignType];
+        document.getElementById("compTitleHeading").textContent = p.heading;
+        document.getElementById("msgTitle").value = p.title;
+        document.getElementById("msgDesc").value = p.desc;
+        document.getElementById("compStatus").textContent = "";
+        document.getElementById("queueBox").innerHTML = "";
+        dashboardSection.classList.add("hidden");
+        composerSection.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("backDashBtn").addEventListener("click", () => {
+      composerSection.classList.add("hidden");
+      dashboardSection.classList.remove("hidden");
+    });
+
+    const imgFile = document.getElementById("imgFile");
+    const imgPreview = document.getElementById("imgPreview");
+    const uploadStatus = document.getElementById("uploadStatus");
+
+    imgFile.addEventListener("change", async () => {
+      const file = imgFile.files?.[0];
+      if (!file) return;
+      uploadedImageUrl = "";
+      imgPreview.src = URL.createObjectURL(file);
+      imgPreview.classList.remove("hidden");
+
+      if (!IMGBB_API_KEY) {
+        uploadStatus.textContent = "Image selected (add free ImgBB key in code for auto-link in WhatsApp).";
+        return;
+      }
+      uploadStatus.textContent = "Uploading image...";
+      const fd = new FormData();
+      fd.append("image", file);
+      try {
+        const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: "POST", body: fd });
+        const data = await res.json();
+        uploadedImageUrl = data?.data?.url || "";
+        uploadStatus.textContent = uploadedImageUrl ? "Image uploaded & ready." : "Upload failed.";
+      } catch {
+        uploadStatus.textContent = "Upload error.";
+      }
+    });
+
+    async function bumpSentQuota() {
+      const qRef = ref(db, `stats/sent/${todayStr}`);
+      const res = await runTransaction(qRef, (cur) => (cur || 0) + 1);
+      const val = res.snapshot.val() || 0;
+      document.getElementById("msgLimit").textContent = `${val} / ${DAILY_CAP}`;
+    }
+
+    function dispatchList(list) {
+      const title = document.getElementById("msgTitle").value.trim();
+      const desc = document.getElementById("msgDesc").value.trim();
+      const capped = list.slice(0, DAILY_CAP);
+      document.getElementById("compStatus").textContent = `${capped.length} recipients ready (Limit: ${DAILY_CAP}/day).`;
+
+      const queueBox = document.getElementById("queueBox");
+      queueBox.innerHTML = capped.map(c => {
+        const text = `${title}\n${desc}${uploadedImageUrl ? `\nOffer Image: ${uploadedImageUrl}` : ""}`;
+        const href = `https://wa.me/${c.phone}?text=${encodeURIComponent(text)}`;
+        return `<div class="cust-row">
+          <div><strong>${c.name}</strong> <span class="muted">+${c.phone}</span></div>
+          <a class="btn-ghost send-wa-link" target="_blank" rel="noopener" href="${href}">Send WhatsApp</a>
+        </div>`;
+      }).join("");
+
+      queueBox.querySelectorAll(".send-wa-link").forEach(link => {
+        link.addEventListener("click", () => { bumpSentQuota().catch(() => {}); }, { once: true });
+      });
+    }
+
+    document.getElementById("sendAllBtn").addEventListener("click", () => {
+      const pool = campaignType === "birthday"
+        ? customers.filter(c => c.dob && c.dob.slice(5) === todayMD)
+        : customers;
+      dispatchList(pool);
+    });
+
+    document.getElementById("sendSelectedBtn").addEventListener("click", () => {
+      const selected = new Set(Array.from(document.querySelectorAll(".c-check:checked")).map(cb => cb.value));
+      const pool = customers.filter(c => selected.has(c.phone));
+      if (!pool.length) {
+        document.getElementById("compStatus").textContent = "Select at least one customer first.";
+        return;
+      }
+      dispatchList(pool);
+    });
+
+    if (sessionStorage.getItem(AUTH_KEY) === "1") openDashboard();
+  </script>
+</body>
+</html>
