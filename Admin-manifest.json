@@ -1,0 +1,23 @@
+{
+  "name": "NARROW Resto CRM Admin",
+  "short_name": "NARROW Admin",
+  "start_url": "./Crmadmin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#facc15",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.ibb.co/5h71qNcs/file-000000009c6c8211975e57545ee2a493.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
